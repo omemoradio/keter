@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מי החליף את הכתר?</title>
+<meta name="claude:search" content="משחק תעלומה בעברית ללימוד מדעים לכיתה ז׳: מסה, משקל, נפח, חוק שימור המסה והמרת יחידות. פותרים שאלות בחדרי מוזיאון, אוספים ראיות ומגלים מי החליף את כתר הזהב. כולל גיליון חומר מרוכז, מעבדה אינטראקטיבית עם מאזני כפות ומשורה, מאמן המרות ומחשבון. Science quiz mystery game about mass and volume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--night:#6b1a30;--deep:#43101f;--card:#fffaf0;--stone:#f6e3c5;--stone2:#dcbf94;--ink:#2b1820;--ink2:#6d545c;--red:#b3263f;--green:#1f7a45;--turq:#1c7fa3;--lamp:#f2c14e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--night);color:var(--stone);font:500 17px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Secular One',Rubik,serif;font-weight:400;line-height:1.2}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+#app{max-width:940px;margin:0 auto;padding:10px 14px 48px}
+#top{display:flex;align-items:center;gap:7px;margin-bottom:12px;flex-wrap:wrap}
+#top .t{font:400 19px 'Secular One';color:var(--lamp);flex:1;white-space:nowrap}
+.ib{background:var(--deep);color:var(--stone);border:1px solid #94475c;border-radius:10px;padding:8px 12px;font-size:15px;min-height:44px}
+.ib:hover{border-color:var(--lamp)}
+.btn{background:var(--red);color:#fff;border:0;border-radius:12px;padding:11px 22px;min-height:46px;font:700 18px Rubik;box-shadow:0 3px 0 #6e1226}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #6e1226}
+.btn:disabled{opacity:.45}
+.btn.lamp{background:var(--lamp);color:#3a2a00;box-shadow:0 3px 0 #a87a10}
+.btn.line{background:none;box-shadow:none;border:2px solid currentColor;color:var(--stone)}
+.paper .btn.line{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.row.c{justify-content:center}
+.paper{background:var(--card);color:var(--ink);border-radius:14px;padding:18px 20px;box-shadow:0 8px 26px #0005}
+.center{text-align:center}.mut{color:var(--ink2)}
+.shake{animation:shk .4s}@keyframes shk{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:680px){#top .t{flex:1 0 100%;text-align:center}#top{justify-content:center}.ohead h2{flex:1 0 100%;font-size:22px}.ohead .btn{font-size:16px;padding:8px 14px}}
+/* שער */
+.hero{text-align:center}
+.hero svg{display:block;width:100%;height:auto;border-radius:18px}
+.hero h1{font-size:clamp(33px,7vw,54px);margin:18px 0 6px;color:#fff1d2}
+.hero p{margin:0 auto;max-width:560px;font-size:18px}
+.glow{animation:gl 3s infinite ease-in-out}@keyframes gl{50%{opacity:.6}}
+/* שאלה */
+.chead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.chead h2{margin:0;font-size:25px;color:#fff1d2;flex:1}
+.lamps{display:flex;gap:3px}.lamps svg{width:27px;height:38px;transition:.4s}.lamps .out{filter:grayscale(1) brightness(.55)}
+.ev{display:flex;gap:4px}.ev i{width:18px;height:18px;border-radius:4px;background:var(--deep);border:1px solid #a85a70}
+.ev i.on{background:conic-gradient(#fff 25%,var(--turq) 0 50%,#fff 0 75%,var(--turq) 0);border-color:#fff}
+.wit{display:flex;gap:10px;align-items:center;color:var(--ink2);font-size:15px;margin-bottom:6px}.wit span{font-size:32px;line-height:1}
+.tag{background:var(--ink);color:#fff;font:700 13px Rubik;border-radius:6px;padding:2px 9px}
+.qt{font:700 21px/1.5 Rubik}
+.opts{display:grid;gap:9px;margin-top:14px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt,.clue{background:#fff;border:2px solid #cdbf9c;border-radius:12px;padding:10px 14px;min-height:48px;text-align:start;font:500 17px/1.45 Rubik;color:var(--ink);display:flex;gap:10px;align-items:center}
+.opt:hover:not(:disabled),.clue:hover{border-color:var(--turq)}
+.opt .k,.box{flex:none;width:27px;height:27px;border-radius:50%;background:var(--stone);display:flex;align-items:center;justify-content:center;font:700 14px Rubik}
+.box{border-radius:6px}
+.good{border-color:var(--green)!important;background:#e5f4e3!important}
+.bad{border-color:var(--red)!important;background:#fbe3e5!important}
+.miss{border-color:var(--green)!important;border-style:dashed!important}
+.clue.on{border-color:var(--turq);background:#e2f4f2}.clue.on .box{background:var(--turq);color:#fff}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;border:2px solid;animation:pop .25s}
+.fb.ok{background:#e5f4e3;border-color:var(--green);color:#164a26}.fb.no{background:#fbe3e5;border-color:var(--red);color:#631422}
+.fb b.h{display:block;font:400 20px 'Secular One'}
+.mrow{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;margin-top:8px;align-items:center}
+.ml{font:700 19px Rubik;background:var(--stone);border-radius:10px;padding:4px 12px;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center}
+.ms{border:2px dashed #b3a37c;background:#fff;border-radius:10px;min-height:52px;font:500 16px/1.3 Rubik;color:var(--ink);padding:6px 10px}
+.ms.act{border:3px solid var(--turq);background:#e2f4f2}.ms.has{border-style:solid}
+.fix{display:block;color:var(--green);font-weight:700;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip2{background:var(--night);color:#fff;border:0;border-radius:10px;min-height:46px;padding:8px 15px;font:500 16px Rubik}
+.chip2:disabled{opacity:.25}
+.orow{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #cdbf9c;border-radius:10px;padding:5px 10px;margin-top:7px}
+.orow span{flex:1;font-weight:500}.orow .ar{font-size:30px;line-height:1.4}
+.ob{width:46px;height:44px;border-radius:9px;border:0;background:var(--stone);font-size:16px}.ob:disabled{opacity:.3}
+.tin{width:100%;font:500 18px/1.5 Rubik;padding:10px 12px;border-radius:10px;border:2px solid #cdbf9c;background:#fff;color:var(--ink);margin-top:10px}
+/* שכבות */
+#ov{position:fixed;inset:0;background:#2a0913f2;z-index:50;display:none;overflow:auto;padding:14px}
+#ov.on{display:block}#ov .in{max-width:900px;margin:0 auto}
+.ohead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:-14px;background:var(--card);padding:10px 0;z-index:2}
+.ohead h2{margin:0;flex:1;font-size:26px}
+.st h3{font-size:23px;color:var(--red);margin:26px 0 8px}
+.st ul{margin:0;padding-inline-start:20px}.st li{margin:4px 0}
+.jump{display:flex;flex-wrap:wrap;gap:7px}.jump button{border:0;background:var(--stone);border-radius:9px;padding:8px 12px;min-height:40px;font-weight:500;font-size:15px}
+.g{display:grid;gap:9px}.g3{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.g2{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+.cell{background:#f7edd5;border-radius:11px;padding:6px 12px 10px;text-align:center;line-height:1.35}
+.cell .A{font:700 46px/1.6 'Noto Naskh Arabic',serif;display:block}
+.cell b{display:block}
+.cell .say{border:0;background:none;font-size:18px;min-width:40px;min-height:36px}
+.ft{width:100%;border-collapse:collapse}.ft th{font-size:14px;padding:6px 3px;background:var(--ink);color:#fff}.ft td{text-align:center;border-bottom:1px solid #dccba3;padding:2px}.ft td.A{font:700 40px/1.7 'Noto Naskh Arabic',serif}
+.pil{background:#f7edd5;border-radius:11px;padding:10px 16px;margin-top:9px}.pil b.p{font:400 20px 'Secular One'}
+.quiz .hid{background:#cbb98d;color:transparent;border-radius:7px;cursor:pointer;user-select:none}
+.ent{border-bottom:1px solid #dccba3;padding:8px 0}.ent .a{color:var(--green);font-weight:700}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--lamp);color:#3a2a00;padding:9px 18px;border-radius:12px;font-weight:700;z-index:60;display:none}
+#cert img{width:100%;border-radius:12px}
+/* הורים */
+#parent{position:fixed;inset:0;background:#0b0b12;color:#eee;overflow:auto;display:none;z-index:100;font:500 15px/1.5 Rubik}
+#parent.on{display:block}#parent .pw{max-width:980px;margin:0 auto;padding:22px 18px 60px}
+#parent h1{font:700 26px Rubik;margin:0}#parent h2{font:700 18px Rubik;margin:28px 0 10px;color:#ffd400}
+.ptop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.ptop .sp{flex:1}
+.chip{display:inline-block;border:1px solid #555;border-radius:999px;padding:3px 12px;font-size:13px;color:#ccc}.chip.ok{border-color:#3a6;color:#7e7}
+.pbtn{background:#1c1c28;color:#fff;border:1px solid #444;border-radius:8px;padding:7px 14px;font:700 14px Rubik}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.card{background:#151520;border:1px solid #2a2a3a;border-radius:10px;padding:12px 14px}.card b{display:block;font:700 26px Rubik}.card span{color:#aaa;font-size:13px}
+table.pt{width:100%;border-collapse:collapse;font-size:14px}table.pt th{text-align:start;color:#999;border-bottom:1px solid #333;padding:6px 8px}table.pt td{border-bottom:1px solid #222;padding:7px 8px}
+.pbar{height:12px;background:#262636;border-radius:6px;overflow:hidden;position:relative}.pbar i{position:absolute;right:0;top:0;bottom:0}
+.rec{background:#1a1a10;border:1px solid #554;border-radius:10px;padding:12px 14px;margin-top:12px}.muted{color:#888}
+.mist td:nth-child(4){color:#f88}.mist td:nth-child(5){color:#8f8}
+.pview{margin-top:18px;display:flex;align-items:center;gap:10px;background:#151520;border-radius:10px;padding:10px 14px}.pview select{background:#000;color:#ff0;border:1px solid #555;border-radius:6px;font:700 15px Rubik;padding:4px 8px}
+/* מוזיאון */
+.pic{display:block;width:100%;height:auto;margin:12px auto 0;font-family:Rubik,sans-serif;fill:#2b1820}
+.big{font:700 clamp(24px,6vw,36px)/1.4 Rubik;text-align:center;background:var(--stone);border-radius:12px;margin:12px 0 0;padding:14px 10px}
+.board{background:#b98650;border:10px solid #7a4a22;border-radius:12px;padding:12px 14px 16px;color:var(--ink);margin-bottom:18px}
+.board h3{margin:0 0 10px;font-size:20px;text-align:center;color:#2b1208}
+.evs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.evc{background:#fffaf0;border-radius:3px;padding:15px 11px 10px;font-size:14.5px;line-height:1.4;position:relative;box-shadow:0 3px 7px #0004;overflow-wrap:break-word}
+.evc::before{content:'';position:absolute;top:4px;left:50%;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:var(--red)}
+.evc b{display:block;color:var(--red);font-size:14px}
+.evc.off{background:#a5733f;box-shadow:none;border:2px dashed #7a4a22;color:#3f210d;text-align:center;font-weight:700;display:flex;align-items:center;justify-content:center}.evc.off::before{display:none}
+.hall{background:#8c2840;border-radius:16px;padding:16px 16px 20px}
+.hall h2{margin:0;text-align:center;font-size:27px;color:#fff1d2}.hall>p{margin:2px 0 14px;text-align:center}
+.rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.room{border:0;background:none;padding:0;text-align:center;color:#fff1d2;display:flex;flex-direction:column}
+.fr{display:block;background:#fffaf0;border:8px solid #c9962f;border-radius:4px;box-shadow:inset 0 0 0 3px #7a5310,0 5px 12px #0005;padding:9px 8px 6px;color:var(--ink);transition:transform .15s}
+.fr svg{display:block;width:78%;margin:0 auto;height:auto}.fr b{display:block;font:400 18px/1.2 'Secular One'}
+.room:hover .fr{transform:translateY(-4px)}.room.open .fr{background:#ffe9a8}
+.room span.s{font-size:14px;line-height:1.35;padding:8px 2px 0}.room i{font-style:normal;color:var(--lamp);font-size:18px;letter-spacing:2px}
+@media(max-width:760px){.evs,.rooms{grid-template-columns:repeat(2,1fr)}}
+.ev i{border-radius:4px 4px 2px 2px;clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}.ev i.on{background:var(--lamp)}
+.lamps .out{opacity:.45}
+.nrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-weight:700;font-size:20px}
+.nrow .tin{width:170px;margin:0;text-align:center;font-weight:700;font-size:22px;direction:ltr}
+#calc{position:fixed;bottom:14px;left:14px;z-index:70;width:252px;background:#2d2730;border-radius:16px;padding:12px;box-shadow:0 10px 30px #0008;direction:ltr}
+#calc .sc{background:#c9dcc0;color:#14220f;border-radius:8px;padding:4px 10px;text-align:right;font:700 27px/1.35 Rubik;height:66px;overflow:hidden;white-space:nowrap}
+#calc .sc small{display:block;font:500 14px/1.3 Rubik;height:18px}
+#calc .ks{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+#calc button{border:0;border-radius:9px;min-height:44px;font:700 20px Rubik;background:#f3ece2;color:#2b1820}
+#calc .op{background:var(--lamp)}#calc .eq{background:var(--red);color:#fff}
+#calc .bar{display:flex;gap:7px;margin-top:8px}#calc .bar button{flex:1;font-size:15px;background:#5a4d5c;color:#fff;direction:rtl}
+.tb{width:100%;border-collapse:collapse}.tb th,.tb td{border:1px solid #dcbf94;padding:8px 10px;text-align:start;vertical-align:top}.tb th{background:var(--ink);color:#fff;font-size:15px}.tb td:first-child{font-weight:700}
+.ladder{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:12px 0}
+.ladder b{background:var(--turq);color:#fff;border-radius:10px;padding:9px 13px;font-size:18px}.ladder.v b{background:#7d3f8c}.ladder span{text-align:center;font-weight:700;font-size:14px;line-height:1.35}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.cell{text-align:start;padding:12px 14px}
+.hid bdi{color:transparent}
+.def{background:#ffe9a8;border-radius:11px;padding:12px 16px;font-size:19px;margin:8px 0}
+.steps{counter-reset:s;list-style:none;padding:0!important}.steps li{counter-increment:s;padding-inline-start:36px;position:relative;margin:8px 0!important}.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;width:26px;height:26px;border-radius:50%;background:var(--turq);color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button,.stn{border:2px solid var(--stone2);background:#fff;border-radius:10px;min-height:46px;padding:7px 14px;font:700 16px Rubik}.tabs .on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px;direction:ltr}.stn{background:#8a5a22;color:#fff;border-color:#5f3a10;min-width:54px}
+.msg{text-align:center;font-weight:700;font-size:19px;min-height:32px;margin:10px 0 0}
+.two{grid-template-columns:1fr 1fr}@media(max-width:680px){.two{grid-template-columns:1fr}.ohead h2{flex:1 0 100%}}
+
+</style>
+</head>
+<body>
+<div id="app"><div id="top"></div><main id="view"></main></div>
+<div id="ov"></div><div id="calc" hidden></div><div id="toast" role="status"></div>
+<div id="parent"><div class="pw" id="pw"></div></div>
+<script>
+/* ===== חומר המבחן: כל השאלות =====
+ [שאלה, נכון, [לא נכון...], הסבר, ציור או טקסט גדול?]   |  {tf:true,q,a,e}
+ {t:'match',q,items:[[שורה,התאמה]],opts?,e}  {t:'order',q,items,e}  {t:'multi',q,yes,no,e}
+ {t:'type',q,a:[..],e}  {t:'write',q,keys:[{l,k}],need,model,e}
+ {t:'num',q,a:מספר,u:יחידה,e,big?,pic?}   cv(ערך, מיחידה, ליחידה) בונה שאלת המרה
+*/
+const fmt=n=>{const [i,d]=String(+(+n).toPrecision(12)).split('.');return i.replace(/\B(?=(\d{3})+$)/g,',')+(d?'.'+d:'')};
+const UN={'מ״ג':['m',.001,'מיליגרם'],'גר׳':['m',1,'גרם'],'ק״ג':['m',1e3,'קילוגרם'],'טונה':['m',1e6,'טונה'],'סמ״ק':['v',1,'סנטימטר מעוקב'],'מ״ל':['v',1,'מיליליטר'],'ליטר':['v',1e3,'ליטר'],'מ״ק':['v',1e6,'מטר מעוקב']};
+function convHow(v,f,t){const r=+(UN[f][1]/UN[t][1]).toPrecision(9),a=+(v*r).toPrecision(12);
+  if(r===1)return{a,op:'=',e:`1 ${f} שווה בדיוק ל־1 ${t}, ולכן המספר לא משתנה.`};
+  const up=r>1,k=up?r:Math.round(1/r),two=k===1e6?` (פעמיים 1,000)`:'';
+  return{a,op:up?'×':'÷',k,e:`${f} היא יחידה ${up?'גדולה':'קטנה'} מ${t}, אז ${up?'כופלים':'מחלקים'} ב־${fmt(k)}${two}. במחשבון: ${fmt(v)} ${up?'×':'÷'} ${fmt(k)} = ${fmt(a)}`}}
+function cv(v,f,t){const h=convHow(v,f,t);return{t:'num',conv:[v,f,t],q:'המירו:',big:`${fmt(v)} ${f} = ? ${t}`,a:h.a,u:t,e:h.e}}
+
+/* ---------- ציורי מעבדה ---------- */
+const INK='#2b1820',WAT='#49b3d6',GLS='#8fb2bd';
+function cylG(x,lv,o={}){const H=250,b=285,y=v=>b-v*H/100,w=74,l=x+38,r=l+w,yl=y(lv);let s='';
+  s+=`<path d="M${l} ${yl-7}Q${l+w/2} ${yl+7} ${r} ${yl-7}V${b}H${l}Z" fill="${o.col||WAT}" opacity=".75"/>`;
+  if(o.obj==='key')s+=`<g transform="translate(${l+w/2} ${b-6})" fill="none" stroke="#a86a12" stroke-width="7"><circle cy="-52" r="11"/><path d="M0-41V0M0-6h13M0-18h10"/></g>`;
+  if(o.obj==='rock')s+=`<path d="M${l+14} ${b}l4-26 17-15 20 9 7 22-4 10z" fill="#7d6a62" stroke="${INK}" stroke-width="2"/>`;
+  if(o.obj==='load'||o.obj==='both')s+=`<path d="M${l+20} ${b}l4-26h26l4 26z" fill="#4a4a55"/><path d="M${l+31} ${b-26}v-8h12v8" fill="none" stroke="#4a4a55" stroke-width="4"/>`;
+  if(o.obj==='both')s+=`<rect x="${l+20}" y="${b-62}" width="34" height="27" rx="4" fill="#d9a566" stroke="#8a5a22" stroke-width="2"/>`;
+  for(let v=2;v<=100;v+=2){const m=v%10===0;s+=`<path d="M${l} ${y(v)}h${m?24:11}" stroke="${INK}" stroke-width="${m?2:1}"/>`;if(m)s+=`<text x="${l-6}" y="${y(v)+5}" text-anchor="end" font-size="15">${v}</text>`}
+  s+=`<path d="M${l-6} 18Q${l} 20 ${l} 28V${b}H${r}V28Q${r} 20 ${r+6} 18" fill="none" stroke="${GLS}" stroke-width="4"/><path d="M${l-14} ${b+12}h${w+28}l-9-12H${l-5}z" fill="${GLS}"/>`;
+  if(o.lab)s+=`<text x="${l+w/2}" y="${b+34}" text-anchor="middle" font-size="16" font-weight="700" direction="rtl">${o.lab}</text>`;return s}
+const cyl=list=>()=>`<svg class="pic" direction="ltr" viewBox="0 0 ${list.length*165} 325" style="max-width:${list.length*190}px" role="img" aria-label="משורה עם נוזל">${list.map((c,i)=>cylG((list.length-1-i)*165+10,c[0],c[1])).join('')}</svg>`;
+function dsc(x,num,o={}){let s=`<path d="M${x+20} 150h140l12 46H${x+8}z" fill="#4a3a48"/><rect x="${x+8}" y="140" width="164" height="12" rx="4" fill="#8d7c8b"/><rect x="${x+48}" y="160" width="84" height="26" rx="4" fill="#10261c"/><text x="${x+90}" y="180" text-anchor="middle" font-size="19" fill="#7dffb0" font-weight="700">${num}</text>`;
+  if(o.lv!=null)s+=`${o.lv?`<rect x="${x+58}" y="${138-o.lv}" width="64" height="${o.lv}" fill="${WAT}" opacity=".75"/>`:''}<path d="M${x+52} 48q4 2 4 8v84h68V56q0-6 4-8" fill="none" stroke="${GLS}" stroke-width="4"/>`;
+  if(o.fl)s+=`<path d="M${x+78} 46v34l-34 58h92l-34-58V46" fill="none" stroke="${GLS}" stroke-width="4"/><path d="M${x+60} 112h60l15 25H${x+45}z" fill="${WAT}" opacity=".75"/>${o.fl==='cork'?`<path d="M${x+76} 32h28l-4 18H${x+80}z" fill="#b98144"/>`:[[90,30],[82,14],[98,18]].map(p=>`<circle cx="${x+p[0]}" cy="${p[1]}" r="5" fill="none" stroke="#6aa9bd" stroke-width="2"/>`).join('')}${[[78,122],[92,116],[104,126]].map(p=>`<circle cx="${x+p[0]}" cy="${p[1]}" r="3.5" fill="#fff"/>`).join('')}`;
+  if(o.lab)s+=`<text x="${x+90}" y="218" text-anchor="middle" font-size="16" font-weight="700" direction="rtl">${o.lab}</text>`;return s}
+const dig=list=>()=>`<svg class="pic" direction="ltr" viewBox="0 0 ${list.length*190} 226" style="max-width:${list.length*230}px" role="img" aria-label="מאזניים דיגיטליים">${list.map((c,i)=>dsc((list.length-1-i)*190+5,c[0],c[1])).join('')}</svg>`;
+function balSvg(obj,st,ang=0){const a=ang*Math.PI/180,dx=130*Math.cos(a),dy=130*Math.sin(a),cx=220,cy=62,pan=(x,y)=>`<path d="M${x} ${y}l-46 92M${x} ${y}l46 92" stroke="#7a5a1c" stroke-width="2"/><path d="M${x-58} ${y+92}h116q-8 20-58 20t-58-20z" fill="#d9a62e" stroke="#7a5a1c" stroke-width="2"/>`;
+  const L=[cx-dx,cy-dy],Rr=[cx+dx,cy+dy];let sx=0,row=0;const tot=st.reduce((s,m)=>s+wd(m)+3,0),per=Math.max(110,tot/3+16);let x0=Rr[0]-55;
+  const stones=st.map(m=>{const w=wd(m),h=16+w*.42;if(sx+w>108){sx=0;row++}const X=x0+sx,Y=Rr[1]+92-row*27;sx+=w+3;return `<path d="M${X} ${Y}l3-${h-7}h${w-6}l3 ${h-7}z" fill="#8a5a22" stroke="${INK}"/><rect x="${X+w/2-4}" y="${Y-h}" width="8" height="7" fill="#8a5a22"/><text x="${X+w/2}" y="${Y-5}" text-anchor="middle" font-size="${m>=100?12:11}" fill="#fff" font-weight="700">${m}</text>`}).join('');
+  return `<svg class="pic" direction="ltr" viewBox="0 0 440 262" style="max-width:480px" role="img" aria-label="מאזני כפות"><path d="M214 50h12v176h-12z" fill="#7a5a1c"/><path d="M150 246q70-34 140 0z" fill="#7a5a1c"/>${pan(...L)}${pan(...Rr)}<path d="M${L[0]} ${L[1]}L${Rr[0]} ${Rr[1]}" stroke="#d9a62e" stroke-width="10" stroke-linecap="round"/><circle cx="220" cy="62" r="11" fill="#7a5a1c"/>
+  <g transform="translate(${L[0]} ${L[1]+92})">${OBJ[obj]||OBJ.box}</g>${stones}</svg>`}
+const wd=m=>m>=500?40:m>=100?34:m>=20?26:19;
+const OBJ={apple:`<path d="M0-40q-26-12-28 12 0 28 28 28t28-28q-2-24-28-12z" fill="#c8324a"/><path d="M0-40q0-10 8-14" stroke="#5a3a12" stroke-width="4" fill="none"/>`,book:`<path d="M-34-8h68v8h-68zM-30-18h62v9h-62z" fill="#2c6e8f"/><path d="M-34-28h64v9h-64z" fill="#a8293f"/>`,ball:`<circle cy="-24" r="24" fill="#e58b2f"/><path d="M-24-24h48M0-48v48" stroke="${INK}" stroke-width="2"/>`,crown:`<path d="M-32 0l-6-38 18 16L0-46l20 24 18-16-6 38z" fill="#f2c14e" stroke="#8a5a12" stroke-width="2"/><circle cy="-12" r="5" fill="#c8324a"/>`,box:`<path d="M-24-36h48v36h-48z" fill="#b98144" stroke="${INK}" stroke-width="2"/><path d="M0-36v36" stroke="${INK}"/>`};
+const bal=(o,s,g)=>()=>balSvg(o,s,g);
+function boxPic(a,b,c){return()=>`<svg class="pic" direction="ltr" viewBox="0 0 330 205" style="max-width:340px" role="img" aria-label="תיבה"><path d="M70 70h150v100H70z" fill="#7cc4dc"/><path d="M70 70l45-40h150l-45 40z" fill="#b5e0ee"/><path d="M220 70l45-40v100l-45 40z" fill="#4a9dba"/><g font-size="17" font-weight="700" text-anchor="middle" direction="rtl"><text x="145" y="194">${a} ס״מ</text><text x="280" y="168">${b} ס״מ</text><text x="34" y="126">${c} ס״מ</text></g></svg>`}
+
+const CASES=[
+{k:'mass',name:'מהי מסה',sub:'גוף, חומר, הגדרת המסה ויחידות',need:6,frag:['כרטיס המוזיאון','מסת הכתר המקורי: 1.2 ק״ג'],
+ witnesses:[['👩‍🏫','המדריכה הראשית'],['🐜','הנמלה מהתערוכה'],['🧑‍🔬','החוקרת']],
+ intro:'המדריכה מוציאה מהמגירה את הכרטיס של הכתר: "כתוב כאן מסה. אתן לך אותו, אם תסביר מה זה בכלל."',
+ bank:[
+ ['מהי מסה?','כמות החומר בגוף',['המקום שהגוף תופס במרחב','כוח הכבידה שפועל על הגוף','הגובה של הגוף'],'מסה = כמות החומר בגוף. המקום שהגוף תופס הוא נפח, וכוח הכבידה שפועל עליו הוא משקל.'],
+ ['מהו גוף?','כל דבר, חי או דומם, העשוי מחומר',['רק דברים חיים','רק דברים מוצקים','כל דבר שאפשר לראות'],'גם נמלה, גם אבן וגם האוויר שבבלון הם גופים, כי כולם עשויים מחומר.'],
+ {t:'multi',q:'מה מאפיין כל גוף?',yes:['צורה','נפח','מסה'],no:['מחיר','כתובת'],e:'גופים מאופיינים בצורה, בנפח ובמסה.'},
+ {t:'multi',q:'מה מהבאים הוא גוף?',yes:['המים שבכוס','נמלה','האוויר שבבלון','גיטרה','לוקה הקטנה'],no:['מחשבה','צל'],e:'גוף עשוי מחומר. מים ואוויר עשויים מחומר, ולכן גם הם גופים. גם לוקה הקטנה היא גוף: יש לה צורה, נפח ומסה. צל ומחשבה לא עשויים מחומר.'},
+ {t:'multi',q:'סמנו את כל יחידות המידה של מסה:',yes:['מיליגרם','גרם','קילוגרם','טונה'],no:['ניוטון','ליטר','סמ״ק'],e:'מ״ג, גר׳, ק״ג וטונה. ניוטון היא יחידת משקל, וליטר וסמ״ק הן יחידות נפח.'},
+ ['באיזה מכשיר מודדים מסה?','מאזני כפות',['מד כוח','משורה','סרגל'],'מסה מודדים במאזני כפות. במד כוח מודדים משקל.'],
+ {tf:true,q:'מסת הגוף נשארת קבועה כל עוד לא הוספנו או גרענו ממנו חומר.',a:true,e:'נכון. לכן המסה זהה גם על הירח.'},
+ {tf:true,q:'לאוויר אין מסה, כי לא רואים אותו.',a:false,e:'לא נכון. אוויר עשוי מחומר, ולכן יש לו מסה.'},
+ {t:'match',q:'התאימו בין היחידות:',items:[['1 גר׳','1,000 מ״ג'],['1 ק״ג','1,000 גר׳'],['1 טונה','1,000 ק״ג']],e:'בכל מדרגה מכפילים ב־1,000.'},
+ {t:'order',q:'סדרו את היחידות מהקטנה לגדולה:',items:['מיליגרם','גרם','קילוגרם','טונה'],e:'מ״ג, גר׳, ק״ג, טונה. כל אחת גדולה פי 1,000 מקודמתה.'},
+ {t:'match',q:'באיזו יחידה הכי הגיוני למדוד?',items:[['משאית','טונה'],['תלמיד','קילוגרם'],['מחק','גרם'],['גרגר חול','מיליגרם']],e:'גוף גדול: יחידה גדולה. גוף זעיר: יחידה קטנה.'},
+ ['תלמיד רשם: "מסת המחברת שלי 120 ___". איזו יחידה הגיונית?','גר׳',['ק״ג','מ״ג','טונה'],'120 ק״ג זו מסה של אדם גדול, ו־120 מ״ג זה פחות מגרם אחד. מחברת: 120 גר׳.'],
+ {t:'type',q:'השלימו: מסה היא כמות ה___ בגוף.',a:['חומר'],e:'מסה היא כמות החומר בגוף.'},
+ ['נגסתם בתפוח. מה קרה למסה של מה שנשאר?','קטנה, כי יש בו פחות חומר',['לא השתנתה, כי זה אותו תפוח','גדלה','השתנה רק המשקל'],'מסה היא כמות החומר. גרענו חומר, אז המסה קטנה (וגם המשקל).'],
+ {t:'write',q:'הסבירו במילים שלכם מהי מסה, וציינו יחידת מידה אחת.',keys:[{l:'כמות החומר בגוף',k:['כמות החומר','כמות חומר','כמה חומר']},{l:'יחידה: מ״ג, גר׳, ק״ג או טונה',k:['גרם','גר׳','ק״ג','קילו','טון','מ״ג']}],need:2,model:'מסה היא כמות החומר בגוף. מודדים אותה למשל בגרמים או בקילוגרמים.',e:'במבחן כדאי לכתוב את ההגדרה המדויקת: כמות החומר בגוף.'},
+]},
+{k:'weight',name:'מסה מול משקל',sub:'ההבדלים בין מסה למשקל, ניוטון, ירח',need:6,frag:['השומר מספר','"הכתר שבארון כבד בדיוק כמו תמיד. לא שמתי לב לכלום"'],
+ witnesses:[['👮','השומר'],['👩‍🚀','האסטרונאוטית'],['🍎','התפוח שנפל']],
+ intro:'השומר מגרד בראש: "הרמתי את הכתר והוא הרגיש אותו דבר. אבל מה בדיוק הרגשתי, מסה או משקל?"',
+ bank:[
+ ['מהו משקל?','כוח הכבידה הפועל על הגוף',['כמות החומר בגוף','המקום שהגוף תופס','מספר החלקיקים בגוף'],'משקל הוא כוח. הוא תלוי במסה וגם במקום שבו הגוף נמצא.'],
+ ['מהי יחידת המידה של משקל?','ניוטון',['קילוגרם','ליטר','טונה'],'משקל הוא כוח, וכוח מודדים בניוטון.'],
+ ['באיזה מכשיר מודדים משקל?','מד כוח (מאזני קפיץ)',['מאזני כפות','משורה','כוס כימית'],'ככל שהכוח חזק יותר, הקפיץ נמתח יותר ומראה ערך גדול יותר.'],
+ {t:'match',q:'מסה או משקל?',items:[['כמות החומר בגוף','מסה'],['כוח הכבידה על הגוף','משקל'],['ניוטון','משקל'],['קילוגרם','מסה'],['מאזני כפות','מסה'],['מד כוח','משקל']],opts:['מסה','משקל'],e:'מסה: כמות חומר, ק״ג, מאזני כפות. משקל: כוח, ניוטון, מד כוח.'},
+ {t:'match',q:'קבוע או משתנה כשעוברים מכדור הארץ לירח?',items:[['המסה','נשארת קבועה'],['המשקל','משתנה']],opts:['נשארת קבועה','משתנה'],e:'כמות החומר לא משתנה, אבל כוח הכבידה על הירח חלש יותר.'},
+ ['אסטרונאוטית טסה לירח. מה קורה למסה שלה?','לא משתנה',['קטנה פי 6','גדלה פי 6','מתאפסת'],'המסה היא תכונה של הגוף עצמו. רק המשקל קטן, בערך פי 6.'],
+ ['כוח הכבידה על הירח קטן מזה שעל כדור הארץ בערך פי...','6',['2','10','100'],'לכן גם המשקל על הירח קטן בערך פי 6.'],
+ {t:'num',q:'משקל של תיק על כדור הארץ הוא 60 ניוטון. מה בערך משקלו על הירח?',a:10,u:'ניוטון',e:'על הירח המשקל קטן בערך פי 6. במחשבון: 60 ÷ 6 = 10'},
+ {t:'num',q:'מסת קסדה על כדור הארץ היא 3 ק״ג. מה מסתה על הירח?',a:3,u:'ק״ג',e:'זו שאלת מלכודת: המסה לא משתנה. רק המשקל קטן פי 6.'},
+ {tf:true,q:'במקום בחלל שבו כוח הכבידה אפסי, גם המסה של הגוף אפסית.',a:false,e:'לא נכון. המשקל אפסי, אבל המסה לא משתנה.'},
+ {tf:true,q:'משקל הגוף משתנה אם מוסיפים לו חומר.',a:true,e:'נכון. יותר חומר = יותר מסה, ולכן גם יותר משקל.'},
+ ['מה באמת מודד המשקל הביתי (הדיגיטלי)?','כוח, והוא מתרגם אותו למסה',['מסה, והוא מתרגם אותה לכוח','נפח','כמות חומר בלבד'],'הוא מודד כוח ומכוון לתנאי כדור הארץ, ולכן מציג גרם וקילוגרם.'],
+ ['קופצים בעדינות על משקל ביתי והמספר משתנה. מה זה מוכיח?','שהמכשיר מודד כוח ולא מסה',['שהמסה שלנו משתנה בקפיצה','שהמכשיר תמיד מקולקל','שלגוף אין מסה באוויר'],'המסה שלנו קבועה בזמן הקפיצה, ולכן מה שמשתנה הוא הכוח.'],
+ {t:'type',q:'השלימו: יחידת המידה של משקל היא ___.',a:['ניוטון','newton','N'],e:'ניוטון.'},
+ {t:'write',q:'כתבו שני הבדלים בין מסה למשקל.',keys:[{l:'מסה = כמות חומר, משקל = כוח כבידה',k:['כמות','כוח','כבידה']},{l:'מסה קבועה, משקל משתנה לפי המקום',k:['קבוע','משתנ','ירח','לא משתנה']},{l:'כלי מדידה: מאזני כפות / מד כוח',k:['כפות','מד כוח','קפיץ']},{l:'יחידות: גר׳ וק״ג / ניוטון',k:['ניוטון','גרם','ק״ג','קילו']}],need:2,model:'מסה היא כמות החומר בגוף ומשקל הוא כוח הכבידה שפועל עליו. מסה מודדים בק״ג במאזני כפות, ומשקל מודדים בניוטון במד כוח.',e:'ארבעת ההבדלים: תיאור, קבוע או משתנה, כלי מדידה, יחידות.'},
+]},
+{k:'measm',name:'מודדים מסה',sub:'מדידת מסה של מוצקים, נוזלים וגזים',need:6,frag:['שקילה במעבדה','הכתר שבארון: 1,200 גר׳'],
+ witnesses:[['🧑‍🔬','החוקרת'],['👨‍🍳','הטבח של הקפיטריה'],['⚽','מאמן הכדורגל']],
+ intro:'החוקרת מנקה את מאזני הכפות: "נשקול את הכתר שבארון. קודם תראה שאתה יודע לשקול גם מוצק, גם נוזל וגם גז."',
+ bank:[
+ ['איך עובדים מאזני כפות?','משווים את הגוף לאבני מסה שמסתן ידועה',['מודדים כמה הקפיץ נמתח','מודדים כמה מים הגוף דוחק','מכפילים אורך ברוחב'],'כשהכפות מאוזנות, מסת הגוף שווה לסכום אבני המסה.'],
+ {t:'num',q:'המאזניים מאוזנים. מה מסת התפוח?',pic:bal('apple',[100,50,20,10,2]),a:182,u:'גר׳',e:'מחברים את אבני המסה: 100 + 50 + 20 + 10 + 2 = 182'},
+ {t:'num',q:'המאזניים מאוזנים. מה מסת הספר?',pic:bal('book',[200,200,20,5]),a:425,u:'גר׳',e:'200 + 200 + 20 + 5 = 425'},
+ ['מה אפשר להסיק מהמאזניים?','מסת הכדור גדולה מ־250 גר׳',['מסת הכדור קטנה מ־250 גר׳','מסת הכדור בדיוק 250 גר׳','אי אפשר להסיק כלום'],'הצד שיורד הוא הצד עם המסה הגדולה יותר.',bal('ball',[200,50],-9)],
+ {t:'order',q:'סדרו את השלבים במדידת מסה של נוזל:',items:['שוקלים את הכלי הריק','מוזגים את הנוזל לכלי','שוקלים את הכלי עם הנוזל','מחסירים את מסת הכלי הריק'],e:'כלי ריק, כלי מלא, ומחסירים.'},
+ {t:'num',q:'מה מסת המים?',pic:dig([['80',{lv:0,lab:'כוס ריקה (גר׳)'}],['330',{lv:52,lab:'כוס עם מים (גר׳)'}]]),a:250,u:'גר׳',e:'מחסירים את הכוס הריקה: 330 − 80 = 250'},
+ {t:'num',q:'קנקן ריק: 640 גר׳. הקנקן עם מיץ: 1,890 גר׳. מה מסת המיץ?',a:1250,u:'גר׳',e:'1,890 − 640 = 1,250'},
+ {t:'num',q:'קנקן ריק: 400 גר׳. הקנקן עם חלב: 1.6 ק״ג. מה מסת החלב בגרמים?',a:1200,u:'גר׳',e:'קודם מעבירים לאותה יחידה: 1.6 ק״ג הם 1,600 גר׳. אחר כך 1,600 − 400 = 1,200'},
+ {t:'num',q:'כדור בלי אוויר: 410 גר׳. אותו כדור מנופח: 422 גר׳. מה מסת האוויר שהוספנו?',a:12,u:'גר׳',e:'גם לגז יש מסה: 422 − 410 = 12'},
+ {t:'num',q:'מכל גז ריק: 2.5 ק״ג. המכל המלא: 4.1 ק״ג. מה מסת הגז?',a:1.6,u:'ק״ג',e:'4.1 − 2.5 = 1.6'},
+ {tf:true,q:'אי אפשר למדוד מסה של גז.',a:false,e:'לא נכון. שוקלים את הכלי ריק, שוקלים אותו עם הגז ומחסירים.'},
+ ['למה שוקלים קודם את הכלי הריק?','כדי להחסיר את מסתו ולקבל רק את מסת הנוזל',['כדי לבדוק שהכלי נקי','כדי לחמם את המאזניים','כדי לדעת מה נפח הכלי'],'המאזניים מראים כלי ונוזל יחד. רק אחרי חיסור מקבלים את הנוזל לבד.'],
+ {tf:true,q:'מאזני כפות יראו אותה תוצאה גם על כדור הארץ וגם על הירח.',a:true,e:'נכון. כוח הכבידה נחלש באותה מידה בשני הצדדים, ולכן המאזניים נשארים מאוזנים.'},
+ {t:'multi',q:'אילו גופים אפשר לשים ישר על כף המאזניים, בלי כלי?',yes:['אבן','תפוח','מפתח'],no:['מיץ','חמצן','שמן'],e:'מוצקים שוקלים ישירות. נוזלים וגזים צריך לשקול בתוך כלי.'},
+ {t:'write',q:'הסבירו איך מודדים את המסה של כוס מיץ.',keys:[{l:'שוקלים כלי ריק',k:['ריק','לפני','בלי']},{l:'שוקלים את הכלי עם המיץ',k:['עם המיץ','עם הנוזל','מלא','עם מיץ','מוזגים','ממלאים']},{l:'מחסירים',k:['מחסיר','מחסר','להחסיר','לחסר','פחות','חיסור','מורידים','הפרש']}],need:3,model:'שוקלים את הכוס הריקה, מוזגים לתוכה את המיץ ושוקלים שוב. מחסירים את מסת הכוס הריקה מהמסה של הכוס עם המיץ.',e:'שלושה שלבים: ריק, מלא, מחסירים. אותו דבר גם בגז.'},
+]},
+{k:'law',name:'חוק שימור המסה',sub:'חוק שימור המסה, מערכת סגורה ופתוחה',need:6,frag:['יומן הדלתות','מאז אתמול אף אחד לא הוציא דבר מהמוזיאון. הכתר המקורי עדיין בבניין!'],
+ witnesses:[['⚗️','הכימאית'],['🧊','מוכר הקרח'],['🧑‍🔬','החוקרת']],
+ intro:'הכימאית סוגרת בקבוק בפקק: "חומר לא נעלם סתם. אם שום דבר לא יצא, הכול עדיין כאן."',
+ bank:[
+ ['מה אומר חוק שימור המסה?','במערכת סגורה המסה הכוללת לא משתנה בתהליך',['הנפח לא משתנה אף פעם','המשקל זהה בכל מקום ביקום','כשחומר נמס המסה שלו קטנה'],'חומר לא נוצר ולא נעלם. אם שום דבר לא נכנס ולא יצא, המסה נשמרת.'],
+ {t:'num',q:'ממיסים 15 גר׳ סוכר ב־200 גר׳ מים. מה מסת התמיסה?',a:215,u:'גר׳',e:'הסוכר לא נעלם, רק התפזר: 200 + 15 = 215'},
+ {t:'num',q:'בצנצנת סגורה יש 50 גר׳ קרח. הקרח נמס כולו. מה מסת המים?',a:50,u:'גר׳',e:'הקרח שינה מצב, אבל כמות החומר לא השתנתה: 50 גר׳.'},
+ {t:'num',q:'גוש פלסטלינה של 90 גר׳ חולק ל־3 כדורים שווים. מה המסה של כל הכדורים יחד?',a:90,u:'גר׳',e:'חלוקה לא משנה את כמות החומר: 30 + 30 + 30 = 90'},
+ {tf:true,q:'כשממיסים מלח במים, המלח נעלם ולכן המסה קטנה.',a:false,e:'לא נכון. המלח מפוזר במים. מסת התמיסה = מסת המים ועוד מסת המלח.'},
+ {tf:true,q:'אם משטחים כדור פלסטלינה לפיתה, המסה שלו לא משתנה.',a:true,e:'נכון. השתנתה הצורה, לא כמות החומר.'},
+ ['טבלייה תוססת הוכנסה לבקבוק פתוח, והמאזניים מראים פחות. למה?','גז יצא מהבקבוק לאוויר',['המסה נעלמה','הטבלייה הפכה למים','המים התכווצו'],'המערכת פתוחה: חלק מהחומר יצא החוצה בצורת גז. הוא לא נעלם, הוא פשוט כבר לא על המאזניים.',dig([['350',{fl:'open',lab:'בהתחלה (גר׳)'}],['348',{fl:'open',lab:'אחרי התסיסה (גר׳)'}]])],
+ {t:'num',q:'בקבוק סגור בפקק עם מים וטבלייה תוססת: 350 גר׳. מה יראו המאזניים כשהתסיסה תיגמר?',pic:dig([['350',{fl:'cork',lab:'בהתחלה (גר׳)'}],['?',{fl:'cork',lab:'אחרי התסיסה (גר׳)'}]]),a:350,u:'גר׳',e:'המערכת סגורה והגז נשאר בפנים, ולכן המסה לא משתנה: 350 גר׳.'},
+ {t:'num',q:'בקבוק פתוח עם מים וטבלייה: 420 גר׳. אחרי התסיסה: 417.5 גר׳. מה מסת הגז שיצא?',a:2.5,u:'גר׳',e:'420 − 417.5 = 2.5'},
+ {t:'match',q:'מערכת סגורה או פתוחה?',items:[['בקבוק עם פקק','סגורה'],['סיר רותח בלי מכסה','פתוחה'],['צנצנת אטומה','סגורה'],['כוס תה מהבילה','פתוחה']],opts:['סגורה','פתוחה'],e:'סגורה: שום חומר לא נכנס ולא יוצא. פתוחה: חומר, למשל אדים, יכול לצאת.'},
+ ['סיר מים בלי מכסה רתח על האש, ועכשיו המסה בו קטנה יותר. האם זה סותר את חוק שימור המסה?','לא, כי אדי מים יצאו מהסיר לאוויר',['כן, המסה נעלמה','כן, החוק נכון רק לקרח','לא, כי החום מוחק מסה'],'המערכת פתוחה. מסת המים שנשארו ועוד מסת האדים שיצאו = המסה שהייתה בהתחלה.'],
+ {t:'num',q:'במתכון: 300 גר׳ קמח, 200 גר׳ מים ו־10 גר׳ מלח. מה מסת הבצק?',a:510,u:'גר׳',e:'300 + 200 + 10 = 510'},
+ {tf:true,q:'כשמים קופאים לקרח בכלי סגור, הנפח גדל אבל המסה לא משתנה.',a:true,e:'נכון. הקרח תופס יותר מקום, אבל כמות החומר זהה.'},
+ {t:'type',q:'השלימו: המסה הכוללת לא משתנה כשהמערכת ___.',a:['סגורה','אטומה'],e:'במערכת סגורה שום חומר לא נכנס ולא יוצא.'},
+ {t:'write',q:'ממיסים 20 גר׳ סוכר ב־100 גר׳ מים. דני אומר שהמסה נשארה 100 גר׳, כי הסוכר נעלם. האם הוא צודק? הסבירו.',keys:[{l:'דני טועה',k:['לא צודק','טועה','לא נכון','לא נעלם','אינו צודק']},{l:'הסוכר עדיין במים, חומר לא נעלם',k:['לא נעלם','התפזר','נמס','מפוזר','נשאר','עדיין','שימור']},{l:'המסה היא 120 גר׳',k:['120']}],need:2,model:'דני לא צודק. לפי חוק שימור המסה הסוכר לא נעלם, הוא התפזר במים. לכן המסה היא 120 גר׳.',e:'טוב לכתוב שלושה דברים: צודק או לא, שם החוק, והחישוב.'},
+]},
+{k:'vol',name:'מהו נפח',sub:'הגדרת הנפח, יחידות וכלי מדידה',need:6,frag:['כרטיס המוזיאון, צד שני','נפח הכתר המקורי: 0.062 ליטר'],
+ witnesses:[['🍊','מוכר התפוזים'],['🐠','הדג מהאקווריום'],['👩‍🏫','המדריכה הראשית']],
+ intro:'המדריכה הופכת את הכרטיס: "מאחור כתוב גם נפח. רגע, אתה בכלל יודע מה ההבדל?"',
+ bank:[
+ ['מהו נפח?','המקום שגוף תופס במרחב',['כמות החומר בגוף','כוח הכבידה על הגוף','המשקל של נוזל'],'נפח = כמה מקום הגוף תופס במרחב.'],
+ {t:'multi',q:'סמנו את כל יחידות המידה של נפח:',yes:['סמ״ק','מ״ל','ליטר','מ״ק (קוב)'],no:['ק״ג','ניוטון','ס״מ'],e:'סמ״ק, מ״ל, ליטר ומ״ק. ס״מ לבדו הוא יחידת אורך.'},
+ {t:'multi',q:'באילו כלים מודדים נפח של נוזל?',yes:['משורה','כוס כימית','מזרק'],no:['מאזני כפות','מד כוח'],e:'משורה, כוס כימית ומזרק מסומנים בשנתות.'},
+ {t:'match',q:'התאימו בין היחידות:',items:[['1 סמ״ק','1 מ״ל'],['1 ליטר','1,000 מ״ל'],['1 מ״ק','1,000 ליטר']],e:'סמ״ק ומ״ל שווים בדיוק. ליטר הוא 1,000 מ״ל, וקוב הוא 1,000 ליטר.'},
+ {tf:true,q:'1 סמ״ק שווה בדיוק ל־1 מ״ל.',a:true,e:'נכון. אלה שני שמות לאותו נפח.'},
+ {tf:true,q:'לארגז יש נפח רק אם הוא מלא.',a:false,e:'לא נכון. גם הקרטון עצמו תופס מקום במרחב.'},
+ {t:'order',q:'סדרו מהנפח הקטן לגדול:',items:['1 מ״ל','1 ליטר','1 מ״ק'],e:'מ״ל, ליטר, ואז קוב.'},
+ {t:'match',q:'איזו מידה הגיונית?',items:[['טיפת תרופה במזרק','1 מ״ל'],['כוס מים','200 מ״ל'],['בקבוק שתייה גדול','1.5 ליטר'],['בריכת שחייה','400 מ״ק']],e:'משווים למשהו שמכירים: בקבוק גדול הוא ליטר וחצי.'},
+ ['תלמידה רשמה: "נפח כוס המים שלי הוא 0.2 ___". איזו יחידה הגיונית?','ליטר',['סמ״ק','מ״ל','מ״ק'],'0.2 ליטר הם 200 מ״ל. 0.2 סמ״ק הם רק כמה טיפות.'],
+ ['איך נקראים הקווים המסומנים על המשורה?','שנתות',['כפות','קפיצים','אבני מסה'],'לפי השנתות קוראים את הנפח.'],
+ {t:'match',q:'מה מודדים בכל כלי?',items:[['משורה','נפח'],['מאזני כפות','מסה'],['מד כוח','משקל']],e:'שלושה גדלים, שלושה כלים.'},
+ {t:'match',q:'מסה, משקל או נפח?',items:[['ליטר','נפח'],['ק״ג','מסה'],['ניוטון','משקל'],['סמ״ק','נפח'],['טונה','מסה']],opts:['מסה','משקל','נפח'],e:'ליטר וסמ״ק: נפח. ק״ג וטונה: מסה. ניוטון: משקל.'},
+ {t:'type',q:'השלימו: נפח הוא ה___ שגוף תופס במרחב.',a:['מקום'],e:'נפח הוא המקום שגוף תופס במרחב.'},
+ {tf:true,q:'שני גופים עם אותה מסה חייבים להיות גם באותו נפח.',a:false,e:'לא נכון. קילו נוצות תופס הרבה יותר מקום מקילו ברזל. הרמז הזה יעזור בסוף!'},
+ {t:'write',q:'מה ההבדל בין נפח למסה? כתבו גם יחידה אחת לכל אחד.',keys:[{l:'נפח = מקום במרחב',k:['מקום','מרחב']},{l:'מסה = כמות חומר',k:['כמות','חומר']},{l:'יחידת נפח',k:['ליטר','מ״ל','סמ״ק','מ״ק','קוב']},{l:'יחידת מסה',k:['גרם','גר׳','ק״ג','קילו','טון','מ״ג']}],need:3,model:'נפח הוא המקום שגוף תופס במרחב, ומודדים אותו למשל בליטר. מסה היא כמות החומר בגוף, ומודדים אותה למשל בגרם.',e:'נפח: מקום. מסה: חומר.'},
+]},
+{k:'measv',name:'מודדים נפח',sub:'מדידת נפח: תיבה, משורה, שקיעה וגוף צף',need:6,frag:['טבילה במים','בלי הכתר שבארון: 500 סמ״ק. עם הכתר: 606 סמ״ק'],
+ witnesses:[['🛁','איש האמבטיה'],['🧑‍🔬','החוקרת'],['🐠','הדג מהאקווריום']],
+ intro:'איש האמבטיה צועק מתוך הקצף: "לכתר אין צורה של תיבה! אז איך תמדוד את הנפח שלו, אה?"',
+ bank:[
+ {t:'num',q:'מה נפח התיבה?',pic:boxPic(5,4,3),a:60,u:'סמ״ק',e:'אורך × רוחב × גובה: 5 × 4 × 3 = 60'},
+ {t:'num',q:'קופסה באורך 10 ס״מ, ברוחב 8 ס״מ ובגובה 2.5 ס״מ. מה הנפח שלה?',a:200,u:'סמ״ק',e:'10 × 8 × 2.5 = 200'},
+ {t:'num',q:'אקווריום באורך 50 ס״מ, ברוחב 20 ס״מ ובגובה 30 ס״מ. מה נפחו בליטרים?',a:30,u:'ליטר',e:'קודם סמ״ק: 50 × 20 × 30 = 30,000. עכשיו לליטרים: 30,000 ÷ 1,000 = 30'},
+ {t:'num',q:'מה נפח הנוזל במשורה?',pic:cyl([[64,{col:'#a56bc4',lab:'מ״ל'}]]),a:64,u:'מ״ל',e:'קוראים בנקודה הנמוכה ביותר של פני הנוזל: 64 מ״ל. כל קו קטן שווה 2 מ״ל.'},
+ {t:'num',q:'מה נפח הנוזל במשורה?',pic:cyl([[38,{lab:'מ״ל'}]]),a:38,u:'מ״ל',e:'הנקודה הנמוכה ביותר נמצאת ב־38 מ״ל, קו אחד מתחת ל־40.'},
+ {t:'num',q:'מה נפח המפתח?',pic:cyl([[50,{lab:'לפני'}],[62,{obj:'key',lab:'אחרי'}]]),a:12,u:'סמ״ק',e:'מחסירים: 62 − 50 = 12. מ״ל שווה לסמ״ק.'},
+ {t:'num',q:'מה נפח האבן?',pic:cyl([[40,{lab:'לפני'}],[74,{obj:'rock',lab:'אחרי'}]]),a:34,u:'סמ״ק',e:'74 − 40 = 34'},
+ ['על איזו נקודה מסתכלים כשקוראים נפח של נוזל במשורה?','על הנקודה הנמוכה ביותר של פני הנוזל',['על הקצוות שמטפסים על הזכוכית','על שפת המשורה','על תחתית המשורה'],'פני הנוזל קצת קעורים. קוראים בנקודה הנמוכה, והעין בגובה הנוזל.',cyl([[64,{col:'#a56bc4',lab:'מ״ל'}]])],
+ {t:'order',q:'איך מודדים נפח של אבן? סדרו את השלבים:',items:['מכינים משורה עם מים','קוראים את נפח המים','משקיעים את האבן במים','קוראים שוב את הנפח','מחסירים את הנפח הראשון מהשני'],e:'מים לפני, מים אחרי, מחסירים.'},
+ {t:'order',q:'איך מודדים נפח של פקק שצף? סדרו את השלבים:',items:['משקיעים את הפקק במים בעזרת משקולת','מודדים את נפח הפקק והמשקולת יחד','מודדים את נפח המשקולת בלבד','מחסירים את נפח המשקולת מהנפח הכולל'],e:'המשקולת רק עוזרת להשקיע, ולכן בסוף מורידים את הנפח שלה.'},
+ {t:'num',q:'קוביית עץ ומשקולת: נפחן יחד 48 סמ״ק. המשקולת לבדה: 30 סמ״ק. מה נפח קוביית העץ?',a:18,u:'סמ״ק',e:'48 − 30 = 18'},
+ {t:'num',q:'מה נפח קוביית העץ?',pic:cyl([[40,{lab:'מים בלבד'}],[56,{obj:'load',lab:'עם משקולת'}],[78,{obj:'both',lab:'משקולת ועץ'}]]),a:22,u:'סמ״ק',e:'משווים בין המשורה עם המשקולת לבין המשורה עם שתיהן: 78 − 56 = 22'},
+ {t:'match',q:'איך נמדוד את הנפח?',items:[['קופסת נעליים','סרגל ונוסחה'],['אבן','השקעה במים'],['מיץ','קריאה במשורה'],['פקק שצף','השקעה עם משקולת']],e:'צורה הנדסית: סרגל. צורה לא מוגדרת: מים. צף: מוסיפים משקולת.'},
+ ['מה הנוסחה לנפח של תיבה?','אורך × רוחב × גובה',['אורך + רוחב + גובה','אורך × רוחב','גובה × 1,000'],'שלושת הממדים מוכפלים זה בזה, ולכן התוצאה בסמ״ק.'],
+ {tf:true,q:'השקיעו גוף במים, והמים עלו מ־30 מ״ל ל־45 מ״ל. לכן נפח הגוף הוא 45 סמ״ק.',a:false,e:'לא נכון. 45 זה מים וגוף יחד. נפח הגוף: 45 − 30 = 15'},
+ {t:'write',q:'הסבירו איך תמדדו את הנפח של מפתח.',keys:[{l:'מים במשורה וקריאת הנפח',k:['משורה','כלי','מים','נוזל']},{l:'משקיעים את המפתח',k:['משקיע','להשקיע','מכניס','שמים','טובל','להכניס']},{l:'מחסירים לפני מאחרי',k:['מחסיר','מחסר','להחסיר','לחסר','פחות','חיסור','מורידים','הפרש']}],need:3,model:'ממלאים משורה במים וקוראים את הנפח. משקיעים את המפתח וקוראים שוב. מחסירים את הנפח הראשון מהשני, וההפרש הוא נפח המפתח.',e:'למפתח אין צורה הנדסית, ולכן משתמשים במים ולא בסרגל.'},
+]},
+{k:'conv',name:'חדר ההמרות',sub:'המרת יחידות וחישובים במחשבון',need:8,frag:['מד המים של המוזיאון','הלילה עלו המים בארבעה כלים. ההמרות יגלו באיזה מהם מסתתר הכתר'],
+ witnesses:[['🧮','רובוט החשבון'],['🚚','נהג המשאית'],['👨‍🍳','הטבח של הקפיטריה']],
+ intro:'רובוט החשבון מצפצף: "גדולה לקטנה: כופלים. קטנה לגדולה: מחלקים. מחשבון מותר. בלבול אסור."',
+ bank:[
+ cv(4,'ק״ג','גר׳'),cv(3500,'גר׳','ק״ג'),cv(1.7,'טונה','ק״ג'),cv(800,'מ״ג','גר׳'),cv(0.06,'ק״ג','גר׳'),cv(3.4,'ליטר','סמ״ק'),cv(250,'סמ״ק','ליטר'),
+ cv(2.5,'גר׳','מ״ג'),cv(640,'ק״ג','טונה'),cv(75,'גר׳','ק״ג'),cv(0.9,'ליטר','מ״ל'),cv(12500,'מ״ל','ליטר'),cv(2,'מ״ק','ליטר'),cv(1500,'ליטר','מ״ק'),cv(35,'סמ״ק','מ״ל'),cv(0.003,'טונה','גר׳'),
+ {t:'match',q:'כופלים או מחלקים ב־1,000?',items:[['מק״ג לגרם','כופלים'],['מגרם לק״ג','מחלקים'],['ממ״ל לליטר','מחלקים'],['מליטר לסמ״ק','כופלים'],['מטונה לק״ג','כופלים']],opts:['כופלים','מחלקים'],e:'מגדולה לקטנה כופלים. מקטנה לגדולה מחלקים.'},
+ {t:'order',q:'סדרו מהמסה הקטנה לגדולה:',items:['850,000 מ״ג','1,300 גר׳','1.6 ק״ג','0.003 טונה'],e:'בגרמים: 850, 1,300, 1,600 ו־3,000. תמיד מעבירים קודם לאותה יחידה.'},
+ {t:'order',q:'סדרו מהנפח הגדול לקטן:',items:['1,350 סמ״ק','1.2 ליטר','0.7 ליטר','550 סמ״ק'],e:'בסמ״ק: 1,350, 1,200, 700 ו־550.'},
+ {t:'match',q:'השוו: הגודל הראשון גדול, קטן או שווה לשני?',items:[['4.5 גר׳ לעומת 4,500 מ״ג','שווה'],['0.04 טונה לעומת 400 ק״ג','קטן'],['3.05 ליטר לעומת 3,500 סמ״ק','קטן'],['1.2 ק״ג לעומת 1,020 גר׳','גדול']],opts:['גדול','קטן','שווה'],e:'4.5 גר׳ הם 4,500 מ״ג. 0.04 טונה הן 40 ק״ג. 3.05 ליטר הם 3,050 סמ״ק. 1.2 ק״ג הם 1,200 גר׳.'},
+ {t:'num',q:'במתכון: 0.35 ק״ג קמח ו־180 גר׳ סוכר. כמה גרם יש בקערה בסך הכול?',a:530,u:'גר׳',e:'0.35 ק״ג הם 350 גר׳. ואז 350 + 180 = 530'},
+ {t:'num',q:'בדלי יש 10 ליטר מים. ממלאים ממנו צנצנת של 3,500 סמ״ק. כמה ליטרים נשארו בדלי?',a:6.5,u:'ליטר',e:'3,500 סמ״ק הם 3.5 ליטר. ואז 10 − 3.5 = 6.5'},
+ {tf:true,q:'כדי לעבור מגרמים לקילוגרמים כופלים ב־1,000.',a:false,e:'לא נכון. ק״ג גדול יותר, ולכן מקבלים מספר קטן יותר: מחלקים ב־1,000.'},
+ {t:'multi',q:'מה שווה ל־2 ק״ג?',yes:['2,000 גר׳','0.002 טונה','2,000,000 מ״ג'],no:['200 גר׳','0.2 טונה'],e:'2 ק״ג = 2,000 גר׳ = 2,000,000 מ״ג = 0.002 טונה.'},
+]},
+{k:'final',name:'אולם הכתר',sub:'המבחן הגדול: כל הנושאים',need:10,final:true,
+ witnesses:[['👑','מנהלת המוזיאון']],
+ intro:'מנהלת המוזיאון פותחת את הארון: "כל הראיות אצלך. לפני שמאשימים מישהו, מוכיחים שמבינים במדידות."',
+ bank:[
+ ['מעלית משא נושאת עד 1.5 טונה. רוצים להעלות 40 ארגזים של 30 ק״ג ועובד שמסתו 90,000 גר׳. האם אפשר הכול בנסיעה אחת?','כן, המסה הכוללת 1,290 ק״ג',['לא, המסה הכוללת 1,600 ק״ג','לא, המסה הכוללת 91,200 ק״ג','כן, המסה הכוללת 120 ק״ג'],'ארגזים: 40 × 30 = 1,200 ק״ג. עובד: 90,000 ÷ 1,000 = 90 ק״ג. יחד 1,290 ק״ג, פחות מ־1,500.'],
+ {t:'num',q:'בתווית כתוב 250 מ״ג, ומישהו קרא בטעות 250 גר׳. פי כמה טעה?',a:1000,u:'פי',e:'גרם גדול ממיליגרם פי 1,000.'},
+ ['תלמיד כתב: "מסת העט שלי 12 ק״ג ונפח הבקבוק שלי 0.5 סמ״ק". מה התיקון ההגיוני?','12 גר׳ ו־0.5 ליטר',['12 מ״ג ו־0.5 מ״ק','12 טונה ו־0.5 מ״ל','12 גר׳ ו־0.5 ק״ג'],'עט: גרמים בודדים. בקבוק של חצי ליטר. ק״ג היא לא יחידת נפח!'],
+ {t:'match',q:'מסכמים: איזה כלי מודד מה?',items:[['מאזני כפות','מסה'],['מד כוח','משקל'],['משורה','נפח של נוזל'],['סרגל','נפח של תיבה']],e:'ארבעה כלים שחייבים לזכור.'},
+ {t:'num',q:'קופסה 20 ס״מ על 10 ס״מ על 15 ס״מ מתמלאת במים. כמה ליטרים נכנסים?',a:3,u:'ליטר',e:'20 × 10 × 15 = 3,000 סמ״ק, ואז 3,000 ÷ 1,000 = 3'},
+]}
+];
+
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CK={};CASES.forEach(c=>CK[c.k]=c);
+const MAIN=CASES.filter(c=>!c.final);
+/* ================= storage ================= */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const save=Object.assign({name:'',cases:{},nb:{},sound:true,introSeen:false,solved:false},LS.get('keter_save',{}));
+function persist(){LS.set('keter_save',save)}
+const log=LS.get('keter_log',{sessions:{}});if(!log.sessions)log.sessions={};
+function newSession(){return{id:'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),game:'science',player:save.name||'',start:Date.now(),last:Date.now(),answers:[],battles:[],ver:1}}
+let session=newSession();
+function touchSession(){session.player=save.name;session.last=Date.now();log.sessions[session.id]=session;LS.set('keter_log',log);syncSoon()}
+function recAnswer(a){if(session.answers.length>=700)session=newSession();session.answers.push(a);touchSession()}
+function recBattle(b){session.battles.push(b);touchSession()}
+
+/* ================= cloud (Firebase on the web, artifact db inside Claude) ================= */
+const FIREBASE_CONFIG={apiKey:"AIzaSyDK2xEKqsi3PGfTWXQjVzlT_krxb5i8M3M",authDomain:"zavitale.firebaseapp.com",projectId:"zavitale",storageBucket:"zavitale.firebasestorage.app",messagingSenderId:"845240579650",appId:"1:845240579650:web:5b7862e14c1db9af649fdb"};
+let db=null,backend='none',fbAuth=null;const cloud={writable:true,inflight:false,dirty:false,timer:null};
+function loadScript(src){return new Promise((res,rej)=>{const el=document.createElement('script');el.src=src;el.onload=res;el.onerror=rej;document.head.appendChild(el)})}
+async function initFirebase(){const B='https://www.gstatic.com/firebasejs/10.12.2/';
+  await loadScript(B+'firebase-app-compat.js');await loadScript(B+'firebase-auth-compat.js');await loadScript(B+'firebase-firestore-compat.js');
+  firebase.initializeApp(FIREBASE_CONFIG);fbAuth=firebase.auth();await new Promise(r=>{const u=fbAuth.onAuthStateChanged(()=>{u();r()})});
+  if(!fbAuth.currentUser)await fbAuth.signInAnonymously();return firebase.firestore()}
+(async()=>{try{const inClaude=!!(window.claude&&typeof window.claude.use==='function');
+  if(!inClaude&&location.protocol.startsWith('http')){db=await initFirebase();backend='firebase'}else if(inClaude){db=await window.claude.use('db');backend=db?'claude':'none'}}catch(e){db=null;backend='none'}
+  if(db&&session.answers.length)syncSoon();if(location.hash==='#parents')openParent()})();
+function syncSoon(){if(!db||!cloud.writable)return;clearTimeout(cloud.timer);cloud.timer=setTimeout(syncNow,1500)}
+async function syncNow(){if(!db||!cloud.writable||!session.answers.length)return;if(cloud.inflight){cloud.dirty=true;return}cloud.inflight=true;
+  try{if(backend==='firebase'){if(!fbAuth.currentUser)await fbAuth.signInAnonymously();session.uid=fbAuth.currentUser.uid}
+    await db.collection('sessions').doc(session.id).set(JSON.parse(JSON.stringify(session)))}
+  catch(e){const c=e&&e.code;if(c==='unavailable'||c==='resource_exhausted'||c==='resource-exhausted'||c==='deadline-exceeded')setTimeout(syncSoon,3000+Math.random()*3000);else cloud.writable=false}
+  finally{cloud.inflight=false;if(cloud.dirty){cloud.dirty=false;syncSoon()}}}
+addEventListener('pagehide',()=>{if(db&&cloud.writable)syncNow()});
+
+/* ================= audio ================= */
+let AC=null,master=null,noiseBuf=null,wantSong=null,songT=null,songName=null,songGain=null;
+function audioInit(){if(AC){if(AC.state==='suspended')AC.resume();return}
+  try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=save.sound?1:0;master.connect(AC.destination);
+    noiseBuf=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    if(wantSong){const w=wantSong;wantSong=null;playSong(w)}}catch(e){AC=null}}
+addEventListener('pointerdown',audioInit,true);addEventListener('keydown',audioInit,true);
+const now=()=>AC?AC.currentTime:0;
+function tone(f,t,dur,type,vol,dest,slide){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);
+  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(dest||master);o.start(t);o.stop(t+dur+0.05)}
+function noise(t,dur,vol,hp,lp,dest){if(!AC)return;const s=AC.createBufferSource();s.buffer=noiseBuf;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=hp||800;const f2=AC.createBiquadFilter();f2.type='lowpass';f2.frequency.value=lp||12000;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);s.connect(f);f.connect(f2);f2.connect(g);g.connect(dest||master);s.start(t);s.stop(t+dur+.05)}
+const NOTE={C:0,'C#':1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,G:7,'G#':8,A:9,Bb:10,B:11};
+const fq=n=>{const m=n.match(/^([A-G][#b]?)(\d)$/);return 440*Math.pow(2,(12*(+m[2]+1)+NOTE[m[1]]-69)/12)};
+const SFX={
+  page(){const t=now();tone(587,t,0.16,'sine',0.06);tone(880,t+0.045,0.2,'sine',0.045)},
+  ok(){const t=now();[659,880,1319].forEach((f,i)=>tone(f,t+i*0.07,0.5,'triangle',0.12))},
+  bad(){const t=now();tone(110,t,0.4,'sine',0.4,null,60);noise(t+0.05,0.5,0.08,300,1500)},
+  candle(){const t=now();noise(t,0.6,0.15,2000,8000)},
+  stamp(){const t=now();tone(90,t,0.25,'sine',0.6,null,40);noise(t,0.12,0.3,200,3000);[523,659,784,1047].forEach((f,i)=>tone(f,t+0.3+i*0.1,0.6,'triangle',0.1))},
+  click(){tone(784,now(),0.12,'sine',0.05)},
+  gavel(){const t=now();[0,0.25].forEach(d=>{tone(140,t+d,0.18,'sine',0.6,null,60);noise(t+d,0.08,0.3,300,4000)})}
+};
+const SONGS={
+  board:{bpm:88,tracks:[{w:'triangle',v:.07,n:'A4 - - C5 - - E5 - D5 C5 - - B4 - - G#4 - - B4 - A4 - - - F4 - - A4 - - C5 - B4 A4 - - G#4 - - B4 - - A4 - - - - -'},{w:'sine',v:.11,n:'A2 - E3 C3 - - A2 - E3 C3 - - E2 - B2 G#2 - - A2 - E3 C3 - - F2 - C3 A2 - - F2 - C3 A2 - - E2 - B2 G#2 - - A2 - E3 C3 - -'}]},
+  case:{bpm:108,tracks:[{w:'triangle',v:.05,n:'E4 . A4 . C5 . B4 A4 G#4 . B4 . E4 - - . F4 . A4 . D5 . C5 B4 A4 . G#4 . A4 - - .'},{w:'sine',v:.11,n:'A2 . . A2 E2 . . . E2 . . E2 B2 . . . D2 . . D2 A2 . . . E2 . E2 . A2 . . .'}]},
+  win:{bpm:150,once:true,tracks:[{w:'triangle',v:.12,n:'C5 E5 G5 C5 - E5 G5 - - - - -'},{w:'sine',v:.15,n:'C3 - G3 - C4 - - - - - - -'}]}
+};
+
+function parseT(str){const t=str.trim().split(/\s+/);const by={};let cur=null;t.forEach((x,i)=>{if(x==='-'){if(cur)cur.len++}else if(x==='.'){cur=null}else{cur={len:1,f:fq(x)};by[i]=cur}});return{by,len:t.length}}
+function playSong(name){if(!AC){wantSong=name;return}if(songName===name)return;stopSong();const S=SONGS[name];if(!S)return;
+  const P=S.tracks.map(t=>parseT(t.n));const g=AC.createGain();g.gain.value=.7;g.connect(master);songGain=g;songName=name;let step=0,t=AC.currentTime+0.1;const spb=60/S.bpm/2;const total=Math.max(...P.map(p=>p.len));
+  songT=setInterval(()=>{while(t<AC.currentTime+0.2){if(S.once&&step>=total){clearInterval(songT);songT=null;songName=null;return}
+    P.forEach((p,i)=>{const e=p.by[step%p.len];if(e)tone(e.f,t,e.len*spb*1.1,S.tracks[i].w,S.tracks[i].v,g)});step++;t+=spb}},40)}
+function stopSong(){if(songT)clearInterval(songT);songT=null;songName=null;wantSong=null;if(songGain&&AC){const g=songGain;g.gain.setTargetAtTime(0,AC.currentTime,0.1);setTimeout(()=>{try{g.disconnect()}catch(e){}},800)}songGain=null}
+function setSound(on){save.sound=on;persist();if(master)master.gain.value=on?1:0;renderTop()}
+/* ================= questions ================= */
+// ביטוי חשבוני תמיד משמאל לימין, גם בתוך משפט בעברית
+const NUMR='\\d+(?:,\\d{3})*(?:\\.\\d+)?',mathRe=new RegExp(`${NUMR}(?:\\s*[×÷+−=]\\s*${NUMR})+`,'g');
+const fx=s=>esc(s).replace(mathRe,m=>`<bdi dir="ltr" style="white-space:nowrap">${m}</bdi>`);
+function mkQ(k,item,idx){const id=k+':'+idx;
+  if(item.t){const q={id,k,t:item.t,q:item.q,big:item.big,pic:item.pic,e:item.e,raw:item};
+    q.ansText=item.t==='match'?item.items.map(([l,r])=>l+' – '+r).join(' · '):item.t==='order'?item.items.join(' ← '):item.t==='multi'?item.yes.join(' , '):item.t==='type'?item.a[0]:item.t==='num'?withU(item):item.model;
+    return q}
+  if(item.tf)return{id,k,tf:true,q:item.q,opts:['נכון','לא נכון'],ans:item.a?0:1,ansText:item.a?'נכון':'לא נכון',e:item.e};
+  const opts=shuffle([item[1],...item[2]]);return{id,k,q:item[0],pic:item[4],opts,ans:opts.indexOf(item[1]),ansText:item[1],e:item[3]}}
+const withU=it=>it.u==='פי'?'פי '+fmt(it.a):fmt(it.a)+' '+it.u;
+function allQ(k){return CK[k].bank.map((it,i)=>mkQ(k,it,i))}
+function qById(id){const [k,i]=id.split(':');const it=CK[k]&&CK[k].bank[+i];return it?mkQ(k,it,+i):null}
+
+/* ================= UI helpers ================= */
+
+const view=$('#view');let keyHandler=null;
+addEventListener('keydown',e=>{if($('#parent').classList.contains('on')){if(e.key==='Escape')closeParent();return}if($('#ov').classList.contains('on')){if(e.key==='Escape')closeOv();return}
+  const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;if(a&&a.tagName==='BUTTON'&&e.key==='Enter')return;if(keyHandler)keyHandler(e)});
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2200)}
+const tubeSvg=`<svg viewBox="0 0 28 40" aria-hidden="true"><path d="M8 18h12v12a6 6 0 0 1-12 0z" fill="#49b3d6"/><path d="M8 4v26a6 6 0 0 0 12 0V4M5 4h18" fill="none" stroke="#fff1d2" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="24" r="1.7" fill="#fff"/><circle cx="16" cy="29" r="1.3" fill="#fff"/></svg>`;
+function renderTop(){$('#top').innerHTML=`<span class="t">מי החליף את הכתר?</span>${save.name?'<button class="ib" id="tbB">למוזיאון</button>':''}<button class="ib" id="tbS">כל החומר</button><button class="ib" id="tbW">המעבדה</button><button class="ib" id="tbC">מחשבון</button>${save.name?'<button class="ib" id="tbN">הפנקס שלי</button>':''}<button class="ib" id="tbSnd" aria-label="צליל">${save.sound?'🔊':'🔇'}</button>`;
+  $('#tbSnd').onclick=()=>{audioInit();setSound(!save.sound)};$('#tbS').onclick=openStudy;$('#tbW').onclick=()=>openLab(0);$('#tbC').onclick=()=>toggleCalc();
+  if(save.name){$('#tbB').onclick=()=>{SFX.page();goBoard()};$('#tbN').onclick=openNotebook}}
+function setView(html){view.innerHTML=html;window.scrollTo({top:0})}
+
+/* ================= מחשבון ================= */
+const K={d:'0',a:null,op:null,fresh:true,line:''};
+const kf=s=>{const [i,d]=s.split('.');return s==='שגיאה'?s:i.replace(/\B(?=(\d{3})+$)/g,',')+(s.includes('.')?'.'+(d||''):'')};
+function kCalc(a,b,o){const r=o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:b===0?NaN:a/b;return isFinite(r)?String(+r.toPrecision(11)):'שגיאה'}
+const plain=s=>/e/.test(s)?(+s).toFixed(12).replace(/\.?0+$/,''):s;
+function kPress(c){if(K.d==='שגיאה'&&c!=='C'){K.d='0';K.a=null;K.op=null;K.fresh=true}
+  if(/\d/.test(c)){if(K.fresh){K.d=c;K.fresh=false}else if(K.d.replace(/\D/g,'').length<11)K.d=K.d==='0'?c:K.d+c}
+  else if(c==='.'){if(K.fresh){K.d='0.';K.fresh=false}else if(!K.d.includes('.'))K.d+='.'}
+  else if(c==='C'){K.d='0';K.a=null;K.op=null;K.fresh=true;K.line=''}
+  else if(c==='⌫'){if(!K.fresh){K.d=K.d.length>1?K.d.slice(0,-1):'0'}}
+  else if(c==='='){if(K.op!=null){const b=K.d;K.line=`${kf(plain(K.a))} ${K.op} ${kf(b)} =`;K.d=plain(kCalc(+K.a,+b,K.op));K.a=null;K.op=null;K.fresh=true}}
+  else{if(K.op!=null&&!K.fresh)K.d=plain(kCalc(+K.a,+K.d,K.op));if(K.d==='שגיאה'){kDraw();return}K.a=K.d;K.op=c;K.fresh=true;K.line=`${kf(K.a)} ${c}`}
+  SFX.click();kDraw()}
+function kDraw(){const s=$('#ksc');if(s){s.innerHTML='<small></small><span></span>';s.firstChild.textContent=K.line;s.lastChild.textContent=kf(K.d)}}
+function toggleCalc(on){const c=$('#calc');c.hidden=on==null?!c.hidden:!on;if(c.hidden)return;
+  c.innerHTML=`<div class="sc" id="ksc" aria-live="polite"></div><div class="ks">${[...'C⌫÷×789−456+123=0.'].map(x=>x==='='?'<button class="eq" data-c="=" style="grid-row:span 2">=</button>':x==='0'?'<button data-c="0" style="grid-column:span 2">0</button>':`<button class="${/[÷×−+]/.test(x)?'op':''}" data-c="${x}" ${x==='⌫'?'aria-label="מחיקת ספרה"':''}>${x}</button>`).join('')}</div><div class="bar"><button id="kIn">להכניס לתשובה</button><button id="kX">סגירה</button></div>`;
+  c.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>kPress(b.dataset.c));$('#kX').onclick=()=>toggleCalc(false);
+  $('#kIn').onclick=()=>{const t=$('#ov').classList.contains('on')?$('#ov .num'):$('#view .num');if(!t||t.disabled||K.d==='שגיאה'){toast('אין עכשיו תיבת מספר פתוחה');return}t.value=kf(K.d);t.focus({preventScroll:true})};kDraw()}
+/* קריאת מספר: 4,500 וגם 4500. פסיק במקום נקודה עשרונית מקבל הסבר ולא נחשב לטעות */
+function readNum(s){s=String(s).replace(/[^\d.,]/g,'').replace(/^\./,'0.').replace(/[.,]$/,'');if(!/\d/.test(s)){toast('צריך להקליד מספר');return null}
+  if(s.includes(',')&&!/^[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(s)){toast('מספר עשרוני כותבים עם נקודה, למשל 0.5');return null}
+  s=s.replace(/,/g,'');if((s.match(/\./g)||[]).length>1){toast('יש יותר מנקודה אחת');return null}return +s}
+const same=(a,b)=>Math.abs(a-b)<=Math.abs(b)*1e-7;
+function whyWrong(it,v){if(it.conv){const h=convHow(...it.conv);if(h.k){const wrong=h.op==='×'?it.conv[0]/h.k:it.conv[0]*h.k;if(same(v,wrong))return h.op==='×'?'חילקת במקום לכפול. ':'כפלת במקום לחלק. '}}
+  if(it.a)for(const f of[10,100,1000,1e6])if(same(v,it.a*f)||same(v*f,it.a))return'הספרות נכונות, אבל הנקודה או מספר האפסים לא. ';return''}
+const numBox=it=>`<div class="nrow">${it.u==='פי'?'<span>פי</span>':''}<input class="tin num" id="tin" inputmode="decimal" autocomplete="off" aria-label="תשובה במספר" placeholder="?">${it.u==='פי'?'':`<span>${it.u}</span>`}<button class="btn line" id="kc" style="padding:8px 14px;font-size:16px">מחשבון</button></div>`;
+function numUI(q,it,sub,end,set){shell(q,numBox(it)+sub);$('#kc').onclick=()=>toggleCalc();if(innerWidth>700)$('#tin').focus({preventScroll:true});
+  const go=()=>{const v=readNum($('#tin').value);if(v==null)return;const ok=same(v,it.a);$('#tin').disabled=true;$('#tin').classList.add(ok?'good':'bad');end(ok,it.u==='פי'?'פי '+fmt(v):fmt(v)+' '+it.u,ok?'':`${whyWrong(it,v)}התשובה: <b>${fx(withU(it))}</b><br>`)};
+  set(go);$('#tin').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();go()}}}
+
+/* ================= title / name / intro ================= */
+const crown=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-60 0l-14-74 36 32L0-92l38 50 36-32-14 74z" fill="#f2c14e" stroke="#8a5a12" stroke-width="4" stroke-linejoin="round"/><path d="M-62 0h124v18H-62z" fill="#d9a02a" stroke="#8a5a12" stroke-width="4"/><circle cy="-94" r="9" fill="#c8324a"/><circle cx="-74" cy="-76" r="7" fill="#49b3d6"/><circle cx="74" cy="-76" r="7" fill="#49b3d6"/><path d="M0-46l12 15-12 15-12-15z" fill="#c8324a"/><circle cx="-34" cy="-18" r="6" fill="#fff1d2"/><circle cx="34" cy="-18" r="6" fill="#fff1d2"/></g>`;
+const SCENE=`<svg viewBox="0 0 900 420" role="img" aria-label="אולם מוזיאון בלילה: כתר זהב בארון זכוכית, מאזני כפות ומשורה">
+<rect width="900" height="420" fill="#8c2840"/><g fill="#7c2038">${Array.from({length:15},(_,i)=>`<path d="M${i*62} 0h30v320h-30z"/>`).join('')}</g><path d="M0 0h900v26H0z" fill="#c9962f"/><path d="M0 26h900v8H0z" fill="#7a5310"/>
+<path d="M0 320h900v100H0z" fill="#43101f"/><path d="M0 320h900v12H0z" fill="#c9962f"/><g stroke="#5d1c30" stroke-width="3">${[-3,-2,-1,0,1,2,3].map(i=>`<path d="M${450+i*70} 332L${450+i*170} 420"/>`).join('')}</g>
+<g><path d="M60 70h150v170H60z" fill="#c9962f"/><path d="M72 82h126v146H72z" fill="#143247"/><circle cx="160" cy="118" r="20" fill="#fdf3c9"/><circle cx="151" cy="113" r="18" fill="#143247"/><path d="M72 228l40-52 26 26 30-40 30 66z" fill="#0d2230"/></g>
+<path class="glow" d="M900 60L380 130V330L900 260z" fill="#ffe9a8" opacity=".2"/>
+<path d="M340 330h220v26H340zM360 250h180v82H360z" fill="#e8d3ad"/><path d="M352 240h196v14H352z" fill="#fff1d2"/><path d="M395 272h110v36H395z" fill="#c9962f"/><path d="M412 284h76M424 296h52" stroke="#43101f" stroke-width="4"/>
+${crown(450,212,1.12)}<path d="M362 82h176v158H362z" fill="#cfeaf2" opacity=".17"/><path d="M362 82h176v158H362z" fill="none" stroke="#e7f6fa" stroke-width="4"/><path d="M380 98l34 0-40 60zM524 226l-26 0 30-42z" fill="#fff" opacity=".3"/>
+<g transform="translate(662 132)"><path d="M96 24h12v176H96z" fill="#c9962f"/><path d="M56 216q46-34 92 0z" fill="#c9962f"/><path d="M12 44L192 20" stroke="#f2c14e" stroke-width="9" stroke-linecap="round"/><circle cx="102" cy="32" r="10" fill="#7a5310"/><path d="M12 44l-32 78M12 44l32 78M192 20l-32 78M192 20l32 78" stroke="#f2c14e" stroke-width="2"/><path d="M-28 122h80q-8 18-40 18t-40-18zM152 98h80q-8 18-40 18t-40-18z" fill="#f2c14e"/><path d="M-12 122l4-24h40l4 24z" fill="#a8763a"/><path d="M178 98l4-18h22l4 18z" fill="#a8763a"/></g>
+<g transform="translate(252 158)"><path d="M12 82h44v84H12z" fill="#49b3d6"/><path d="M8 0q4 2 4 8v158h44V8q0-6 4-8" fill="none" stroke="#dff2f7" stroke-width="4"/><path d="M12 34h12M12 58h18M12 82h12M12 106h18M12 130h12" stroke="#dff2f7" stroke-width="3"/><path d="M0 174h68l-8-9H8z" fill="#dff2f7"/></g>
+<text x="450" y="395" text-anchor="middle" font-family="Secular One" font-size="24" fill="#f2c14e">המוזיאון למדע, אחרי שעת הסגירה</text></svg>`;
+function goTitle(){keyHandler=e=>{if(e.key==='Enter')$('#bS').click()};renderTop();playSong('board');
+  setView(`<div class="hero">${SCENE}<h1>מי החליף את הכתר?</h1><p>הכתר בארון נראה אמיתי, ואפילו המסה שלו נכונה. אבל משהו לא מסתדר. את התעלומה הזו פותרים רק עם מדידות.</p>
+  <div class="row c"><button class="btn" id="bS">${save.name?'להמשיך, '+esc(save.name):'להתחיל לחקור'}</button><button class="btn line" id="bM">לעבור על החומר</button></div></div>`);
+  $('#bM').onclick=openStudy;$('#bS').onclick=()=>{audioInit();SFX.page();if(!save.name)goName();else if(!save.introSeen)goIntro();else goBoard()}}
+function goName(){keyHandler=null;setView(`<div class="paper center"><h2>איך קוראים לבלש?</h2><input class="tin" id="nm" maxlength="14" aria-label="שם" placeholder="השם שלך" autocomplete="off" style="max-width:320px;text-align:center;font-size:24px"><div class="row c"><button class="btn" id="ok">זה אני</button></div></div>`);
+  const n=$('#nm');n.focus();const go=()=>{const v=n.value.trim();if(!v){toast('צריך לכתוב שם');return}save.name=v;persist();SFX.ok();renderTop();goIntro()};$('#ok').onclick=go;n.onkeydown=e=>{if(e.key==='Enter')go()}}
+function goIntro(){setView(`<div class="paper"><h2 style="margin-top:0">לילה במוזיאון</h2>
+  <p>בבוקר שמה מנהלת המוזיאון לב שכתר הזהב נראה קצת שמן. היא שקלה אותו, והמסה מדויקת. אז למה יש לה הרגשה שמישהו החליף אותו?</p>
+  <p>ארבעה אנשים נשארו אתמול אחרי הסגירה: <b>פרופסור שקל, ד״ר נפחי, הקוסם אפס וגברת חממה</b>. אחד מהם יודע יותר ממה שהוא מספר.</p>
+  <ul><li><b>שבעה חדרים</b>, כל אחד נושא מהמבחן. אפשר להיכנס בכל סדר, ובכל חדר מחכה ראיה.</li><li>כל תשובה נכונה היא <b>משקולת</b>. כל טעות מרוקנת <b>מבחנה</b>, ויש שלוש.</li><li>מחשבון מותר תמיד, כמו במבחן.</li></ul>
+  <div class="row"><button class="btn" id="go">למוזיאון</button></div></div>`);
+  $('#go').onclick=()=>{save.introSeen=true;persist();SFX.page();goBoard()};keyHandler=e=>{if(e.key==='Enter')$('#go').click()}}
+
+/* ================= board ================= */
+const opened=k=>!!save.cases[k];
+const stars=k=>{const s=(save.cases[k]||{}).stars||0;return '★'.repeat(s)+'☆'.repeat(3-s)};
+const st1=(x,y,w,h,t)=>`<path d="M${x} ${y}l5-${h}h${w-10}l5 ${h}z" fill="#a8763a" stroke="#2b1820" stroke-width="2"/><rect x="${x+w/2-5}" y="${y-h-7}" width="10" height="7" fill="#a8763a" stroke="#2b1820" stroke-width="2"/><text x="${x+w/2}" y="${y-h/2+5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${t}</text>`;
+const ICON={mass:st1(6,76,46,42,'1kg')+st1(56,76,38,28,'50'),
+ weight:'<path d="M42 4h16v40H42z" fill="#dfe8ea" stroke="#2b1820" stroke-width="2"/><path d="M50 8l-5 4 10 5-10 5 10 5-10 5 5 4v14" fill="none" stroke="#b3263f" stroke-width="2.5"/><path d="M50 54q-19-9-20 9 0 17 20 17t20-17q-1-18-20-9z" fill="#c8324a"/>',
+ measm:'<path d="M14 62h72l6 16H8z" fill="#4a3a48"/><rect x="34" y="65" width="32" height="9" fill="#7dffb0"/><path d="M34 34h32v24H34z" fill="#49b3d6"/><path d="M32 12h36v48H32z" fill="none" stroke="#6f97a3" stroke-width="3"/>',
+ law:'<path d="M42 22v18L18 76h64L58 40V22" fill="#e6f5f9" stroke="#6f97a3" stroke-width="3"/><path d="M30 59h40l10 16H20z" fill="#49b3d6"/><path d="M39 8h22l-3 14H42z" fill="#b98144"/><circle cx="44" cy="66" r="3" fill="#fff"/><circle cx="56" cy="69" r="2.5" fill="#fff"/>',
+ vol:'<path d="M18 32h44v44H18z" fill="#7cc4dc"/><path d="M18 32l20-20h44L62 32z" fill="#b5e0ee"/><path d="M62 32l20-20v44L62 76z" fill="#4a9dba"/>',
+ measv:'<path d="M36 40h28v34H36z" fill="#49b3d6"/><path d="M36 6v68h28V6" fill="none" stroke="#6f97a3" stroke-width="3"/><path d="M36 18h8M36 29h12M36 40h8M36 51h12M36 62h8" stroke="#2b1820" stroke-width="2"/><path d="M28 80h44l-6-6H34z" fill="#6f97a3"/><path d="M44 74l2-10 8-4 6 6-2 8z" fill="#7d6a62"/>',
+ conv:'<rect x="24" y="4" width="52" height="76" rx="7" fill="#2d2730"/><rect x="31" y="11" width="38" height="15" rx="2" fill="#c9dcc0"/>'+[0,1,2].flatMap(r=>[0,1,2].map(c=>`<rect x="${31+c*14}" y="${33+r*14}" width="10" height="10" rx="2" fill="${c===2?'#f2c14e':'#fffaf0'}"/>`)).join(''),
+ final:crown(50,66,.56)};
+function boardHtml(t){return `<div class="board"><h3>${t}</h3><div class="evs">${MAIN.map(c=>opened(c.k)?`<div class="evc"><b>${esc(c.frag[0])}</b>${esc(c.frag[1])}</div>`:`<div class="evc off">חסרה ראיה: ${esc(c.name)}</div>`).join('')}</div></div>`}
+function goBoard(){keyHandler=null;renderTop();playSong('board');const n=MAIN.filter(c=>opened(c.k)).length;
+  setView(`<div class="hall"><h2>חדרי המוזיאון</h2><p>${n===7?'כל הראיות אצלך. הגיע הזמן לאולם הכתר!':'בחרו חדר. מי שרוצה לרענן קודם, הכול נמצא ב"כל החומר".'}</p><div class="rooms">${CASES.map(c=>`<button class="room ${opened(c.k)?'open':''}" data-k="${c.k}"><span class="fr"><svg viewBox="0 0 100 84" aria-hidden="true">${ICON[c.k]}</svg><b>${esc(c.name)}</b></span><span class="s">${esc(c.sub)}</span><i>${stars(c.k)}</i></button>`).join('')}</div></div>
+  <div class="row c" style="margin-bottom:18px">${save.solved?'<button class="btn" id="bC">התעודה שלי</button>':''}<button class="btn lamp" id="b1">כל החומר למבחן</button><button class="btn line" id="b2">המעבדה: תרגול חופשי</button></div>${boardHtml(`לוח הראיות: ${n} מתוך 7`)}`);
+  $$('.room').forEach(b=>b.onclick=()=>{audioInit();SFX.page();startCase(b.dataset.k)});$('#b1').onclick=openStudy;$('#b2').onclick=()=>openLab(0);if($('#bC'))$('#bC').onclick=openCert}
+
+/* ================= case ================= */
+let C=null;
+const KS={mass:'s1',weight:'s2',measm:'s3',law:'s4',vol:'s5',measv:'s6',conv:'s7'};
+function startCase(k){const cs=CK[k];C={k,cs,queue:mkPool(k),evidence:0,candles:3,lost:0,start:Date.now(),c:0,w:0};playSong('case');
+  const miss=cs.final?MAIN.filter(c=>!opened(c.k)).length:0;
+  setView(`<div class="paper"><h2 style="margin-top:0">${esc(cs.name)}</h2><p style="font-size:19px">${esc(cs.intro)}</p>
+  ${miss?`<p><b>עוד חסרות ${miss} ראיות.</b> אפשר להתאמן כאן כבר עכשיו, אבל את התעלומה פותרים רק כשכל הראיות על הלוח.</p>`:''}
+  <p class="mut">צריך ${cs.need} משקולות. שלוש טעויות והמבחנות מתרוקנות.</p><div class="row"><button class="btn" id="go">להיכנס</button>${cs.final?'':'<button class="btn line" id="rd">קודם לקרוא את החומר</button>'}<button class="btn line" id="bk">חזרה למוזיאון</button></div></div>`);
+  $('#go').onclick=()=>{SFX.gavel();nextQ()};$('#bk').onclick=goBoard;if($('#rd'))$('#rd').onclick=()=>openStudy(KS[k]);keyHandler=e=>{if(e.key==='Enter')$('#go').click()}}
+function mkPool(k){const cs=CK[k];
+  if(cs.final){const per=[...MAIN.map(c=>c.k),'final'].map(x=>shuffle(allQ(x)));const out=[];for(let r=0;r<5;r++)shuffle(per).forEach(p=>{if(p[r])out.push(p[r])});return out}
+  // בחדר ההמרות: רוב השאלות המרה ישירה, וביניהן סידור, השוואה ובעיות
+  const hard=k==='conv'?q=>!q.raw||!q.raw.conv:q=>q.t;
+  const h=shuffle(allQ(k).filter(hard)),e=shuffle(allQ(k).filter(q=>!hard(q))),out=[];while(h.length||e.length){[e.shift(),k==='conv'?e.shift():null,h.shift()].forEach(q=>q&&out.push(q))}return out}
+const meters=()=>`<div class="chead" id="mt"><h2>${esc(C.cs.name)}</h2><span class="ev" role="img" aria-label="משקולות: ${C.evidence} מתוך ${C.cs.need}">${Array.from({length:C.cs.need},(_,i)=>`<i class="${i<C.evidence?'on':''}"></i>`).join('')}</span><span class="lamps" role="img" aria-label="מבחנות מלאות: ${C.candles}">${[0,1,2].map(i=>`<span class="${i>=C.candles?'out':''}">${tubeSvg}</span>`).join('')}</span></div>`;
+const TLAB={match:'התאמה',order:'סידור',multi:'כל התשובות הנכונות',type:'השלמה',write:'תשובה במילים',num:'חישוב ומדידה'};
+function shell(q,body){const w=pick((C.cs.final?CK[q.k]:C.cs).witnesses);
+  setView(`${meters()}<div class="paper" id="qc"><div class="wit"><span>${w[0]}</span>${esc(w[1])}${C.cs.final&&q.k!=='final'?' · '+esc(CK[q.k].name):''}${q.t||q.tf?`<em class="tag" style="font-style:normal">${q.tf?'נכון או לא נכון':TLAB[q.t]}</em>`:''}</div>
+  <div class="qt">${fx(q.q)}</div>${q.big?`<div class="big">${fx(q.big)}</div>`:''}${q.pic?q.pic():''}${body}<div id="fb"></div></div>`)}
+function nextQ(){
+  if(C.evidence>=C.cs.need)return caseClosed();if(C.candles<=0)return caseFailed();
+  if(!C.queue.length)C.queue=mkPool(C.k);const q=C.queue.shift(),t0=Date.now();if(q.t)return special(q,t0);
+  shell(q,`<div class="opts ${q.opts.every(o=>o.length<16)?'two':''}">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span><span>${fx(o)}</span></button>`).join('')}</div>`);
+  let done=false;const answer=i=>{if(done)return;done=true;const ok=i===q.ans,els=$$('.opt');els.forEach(b=>b.disabled=true);els[q.ans].classList.add('good');if(!ok)els[i].classList.add('bad');settle(q,ok,q.opts[i],t0,ok?'':`התשובה הנכונה: <b>${fx(q.opts[q.ans])}</b><br>`)};
+  $$('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i));keyHandler=e=>{if(/^[1-4]$/.test(e.key)&&+e.key<=q.opts.length)answer(+e.key-1)}}
+function settle(q,ok,given,t0,extra){
+  recAnswer({t:Date.now(),k:q.k,fin:C.cs.final||undefined,q:q.q+(q.big?' '+q.big:''),a:given,c:q.ansText,ok,ms:Date.now()-t0});
+  const nb=save.nb[q.k]=save.nb[q.k]||[];if(!nb.includes(q.id))nb.push(q.id);save.miss=save.miss||{};if(!ok)save.miss[q.id]=1;else delete save.miss[q.id];persist();
+  const fb=$('#fb');
+  if(ok){C.evidence++;C.c++;SFX.ok()}else{C.candles--;C.lost++;C.w++;SFX.bad();$('#qc').classList.add('shake');const[k,i]=q.id.split(':');C.queue.splice(Math.min(2,C.queue.length),0,mkQ(k,CK[k].bank[+i],+i))}
+  fb.className='fb '+(ok?'ok':'no');fb.innerHTML=`<b class="h">${ok?pick(['נכון! עוד משקולת','יפה, קיבלת משקולת','מדויק!']):'לא בדיוק. מבחנה אחת התרוקנה'}</b>${extra||''}${fx(q.e)}<div class="row"><button class="btn" id="nx">המשך</button></div>`;
+  $('#mt').outerHTML=meters();$('#nx').onclick=()=>{SFX.page();nextQ()};$('#nx').focus({preventScroll:true});fb.scrollIntoView({block:'nearest',behavior:'smooth'});keyHandler=e=>{if(e.key==='Enter')$('#nx').click()}}
+
+const normH=s=>String(s).replace(/[\u0591-\u05C7]/g,'').replace(/["'״׳`.,!?;:()\[\]–—־-]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+function special(q,t0){const it=q.raw;let done=false,submit;
+  const end=(ok,given,extra)=>{done=true;$('#sub').remove();settle(q,ok,given,t0,extra)};
+  const sub='<div class="row"><button class="btn lamp" id="sub">לבדיקה</button></div>';
+  if(q.t==='match'){const shared=!!it.opts,opts=shared?it.opts:shuffle(it.items.map(x=>x[1])),rows=shuffle(it.items),sel=rows.map(()=>null);let act=0;
+    shell(q,`<p class="mut" style="margin:6px 0 0">בחרו שורה ואז את ההתאמה שלה.</p><div id="mm"></div><div class="chips" id="cp"></div>${sub}`);
+    const draw=()=>{$('#mm').innerHTML=rows.map(([l],i)=>`<div class="mrow"><div class="ml">${fx(l)}</div><button class="ms ${i===act?'act':''} ${sel[i]!=null?'has':''}" data-i="${i}">${sel[i]!=null?fx(opts[sel[i]]):'?'}</button></div>`).join('');
+      $('#cp').innerHTML=opts.map((o,i)=>`<button class="chip2" data-i="${i}" ${!shared&&sel.includes(i)?'disabled':''}>${fx(o)}</button>`).join('');
+      $$('.ms').forEach(b=>b.onclick=()=>{act=+b.dataset.i;sel[act]=null;draw()});
+      $$('.chip2').forEach(b=>b.onclick=()=>{if(act<0)return;sel[act]=+b.dataset.i;SFX.click();act=sel.indexOf(null);draw()})};draw();
+    submit=()=>{if(sel.includes(null)){toast('צריך להתאים את כל השורות');return}let ok=true;$('#cp').remove();
+      $$('.ms').forEach((b,i)=>{b.disabled=true;b.classList.remove('act');const g=opts[sel[i]]===rows[i][1];b.classList.add(g?'good':'bad');if(!g){ok=false;b.insertAdjacentHTML('beforeend',`<span class="fix">נכון: ${fx(rows[i][1])}</span>`)}});
+      end(ok,rows.map((r,i)=>r[0]+' – '+opts[sel[i]]).join(' · '))}}
+  else if(q.t==='order'){let arr=shuffle(it.items);while(arr.join()===it.items.join())arr=shuffle(arr);shell(q,`<div id="od"></div>${sub}`);
+    const draw=()=>{$('#od').innerHTML=arr.map((x,i)=>`<div class="orow"><b>${i+1}</b><span>${fx(x)}</span><button class="ob" data-d="-1" data-i="${i}" aria-label="למעלה" ${i?'':'disabled'}>▲</button><button class="ob" data-d="1" data-i="${i}" aria-label="למטה" ${i<arr.length-1?'':'disabled'}>▼</button></div>`).join('');
+      $$('.ob').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=i+ +b.dataset.d;[arr[i],arr[j]]=[arr[j],arr[i]];SFX.click();draw()})};draw();
+    submit=()=>{const ok=arr.join('|')===it.items.join('|');$$('.orow').forEach((r,i)=>r.classList.add(arr[i]===it.items[i]?'good':'bad'));$$('.ob').forEach(b=>b.disabled=true);end(ok,arr.join(' , '),ok?'':'הסדר הנכון: ')}}
+  else if(q.t==='multi'){const all=shuffle([...it.yes.map(t=>({t,ok:true})),...it.no.map(t=>({t,ok:false}))]),sel=new Set();
+    shell(q,`<div class="opts two">${all.map((x,i)=>`<button class="clue" data-i="${i}"><span class="box"></span><span>${fx(x.t)}</span></button>`).join('')}</div>${sub}`);
+    $$('.clue').forEach((b,i)=>b.onclick=()=>{if(done)return;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle('on',sel.has(i));b.querySelector('.box').textContent=sel.has(i)?'✓':'';SFX.click()});
+    submit=()=>{if(!sel.size){toast('צריך לסמן לפחות אחת');return}let ok=true;$$('.clue').forEach((b,i)=>{const x=all[i];if(sel.has(i)&&x.ok)b.classList.add('good');else if(sel.has(i)){b.classList.add('bad');ok=false}else if(x.ok){b.classList.add('miss');ok=false}});
+      end(ok,[...sel].map(i=>all[i].t).join(' , '),ok?'':'במסגרת מקווקוות: תשובות נכונות שפספסת. ')}}
+  else if(q.t==='num')numUI(q,it,sub,end,f=>submit=f);
+  else if(q.t==='type'){shell(q,`<input class="tin" id="tin" autocomplete="off" aria-label="תשובה" placeholder="הקלידו כאן">${sub}`);$('#tin').focus({preventScroll:true});
+    submit=()=>{const v=$('#tin').value;if(!v.trim()){toast('צריך להקליד תשובה');return}const n=normH(v).replace(/ /g,''),ok=it.a.some(a=>{const A=normH(a).replace(/ /g,'');return n===A||n.replace(/^[הובל]/,'')===A});
+      $('#tin').disabled=true;$('#tin').classList.add(ok?'good':'bad');end(ok,v,ok?'':`התשובה: <b>${fx(it.a[0])}</b><br>`)};
+    $('#tin').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();submit()}}}
+  else{shell(q,`<textarea class="tin" id="tin" rows="4" aria-label="תשובה" placeholder="כותבים במילים שלך, כמו במבחן"></textarea>${sub}`);
+    submit=()=>{const v=$('#tin').value;if(v.trim().length<12){toast('כתבו לפחות משפט אחד');return}const n=' '+normH(v)+' ',f=it.keys.map(g=>g.k.some(k=>n.includes(normH(k)))),ct=f.filter(Boolean).length;$('#tin').disabled=true;
+      end(ct>=it.need,v,`<div>מצאתי בתשובה ${ct} רעיונות, צריך לפחות ${it.need}:</div>${it.keys.map((g,i)=>`<div>${f[i]?'✔':'·'} ${esc(g.l)}</div>`).join('')}<p style="margin:8px 0"><b>תשובה לדוגמה:</b> ${esc(it.model)}</p>`)}}
+  $('#sub').onclick=()=>{if(!done)submit()};keyHandler=e=>{if(e.key==='Enter'&&!done){e.preventDefault();submit()}}}
+function caseClosed(){const st=C.lost===0?3:C.lost===1?2:1,p=save.cases[C.k],first=!p;if(!p||p.stars<st)save.cases[C.k]={stars:st,at:Date.now()};persist();
+  recBattle({t:Date.now(),k:C.k,res:'win',c:C.c,w:C.w,stars:st,sec:Math.round((Date.now()-C.start)/1000)});stopSong();SFX.stamp();toggleCalc(false);
+  const left=MAIN.filter(c=>!opened(c.k));if(C.cs.final&&!left.length)return finale(0);const nx=left[0]||CK.final;
+  setView(`<div class="paper center" style="margin-bottom:18px"><h2 style="margin-top:0">${C.cs.final?'עברת את המבחן הגדול':first?'ראיה חדשה!':'החדר נפתר שוב'}</h2><p style="font-size:28px;margin:0;color:#8a4b00">${stars(C.k)}</p>${C.cs.frag?`<div class="big" style="font-size:22px">${esc(C.cs.frag[0])}: ${esc(C.cs.frag[1])}</div>`:''}
+  <p>${C.w?`${C.w===1?'מבחנה אחת התרוקנה':C.w+' מבחנות התרוקנו'} בדרך. אפשר לחזור בשביל שלושה כוכבים.`:'בלי אף טעות!'}${C.cs.final?` עכשיו חסרות עוד ${left.length} ראיות כדי לפתור את התעלומה.`:''}</p>
+  <div class="row c"><button class="btn" id="n1">${nx.final?'כל הראיות כאן. לאולם הכתר':'לחדר הבא: '+esc(nx.name)}</button>${LABT[C.k]!=null?'<button class="btn lamp" id="n3">עוד תרגול במעבדה</button>':''}<button class="btn line" id="n2">למוזיאון</button></div></div>${boardHtml('לוח הראיות')}`);
+  if($('#n3')){const t=LABT[C.k];$('#n3').onclick=()=>openLab(t)}$('#n1').onclick=()=>startCase(nx.k);$('#n2').onclick=goBoard;keyHandler=e=>{if(e.key==='Enter')$('#n1').click()}}
+function caseFailed(){stopSong();recBattle({t:Date.now(),k:C.k,res:'lose',c:C.c,w:C.w});const k=C.k;
+  setView(`${meters()}<div class="paper center"><h2 style="margin-top:0">המבחנות התרוקנו</h2><p>לא נורא. כדאי להציץ רגע בחומר של החדר הזה ולנסות שוב.</p><div class="row c"><button class="btn lamp" id="r1">לחומר של הנושא</button><button class="btn" id="r2">לנסות שוב</button><button class="btn line" id="r3">למוזיאון</button></div></div>`);
+  $('#r1').onclick=()=>openStudy(KS[k]);$('#r2').onclick=()=>startCase(k);$('#r3').onclick=goBoard;keyHandler=e=>{if(e.key==='Enter')$('#r2').click()}}
+
+/* ================= finale ================= */
+const WTR=`<table class="tb" style="margin-top:12px"><tr><th>הכלי</th><th>נפח בערב</th><th>נפח בבוקר</th></tr><tr><td>קומקום התה של פרופסור שקל</td><td>1.5 ליטר</td><td>1,506.2 סמ״ק</td></tr><tr><td>האקווריום של ד״ר נפחי</td><td>12 ליטר</td><td>12,620 סמ״ק</td></tr><tr><td>כד הקסמים של הקוסם אפס</td><td>3 ליטר</td><td>3,062 סמ״ק</td></tr><tr><td>המשפך של גברת חממה</td><td>4 ליטר</td><td>4,106 סמ״ק</td></tr></table><p class="mut">בשלושה מהכלים המים עלו כי הגג דלף בלילה. ברביעי מסתתר הכתר.</p>`;
+const FIN=[
+ {q:'בכרטיס: 1.2 ק״ג. על המאזניים: 1,200 גר׳. מה זה אומר?',a:'המסה זהה',w:['הכתר שבארון כבד יותר','הכתר שבארון קל יותר','אי אפשר להשוות יחידות שונות'],h:'קודם מעבירים לאותה יחידה: כמה גרמים יש ב־1.2 ק״ג?'},
+ {q:'המים עלו מ־500 סמ״ק ל־606 סמ״ק. מה נפח הכתר שבארון?',a:'106 סמ״ק',w:['606 סמ״ק','1,106 סמ״ק','500 סמ״ק'],h:'מחסירים את נפח המים לפני מהנפח אחרי.'},
+ {q:'ומה היה נפח הכתר המקורי? בכרטיס כתוב 0.062 ליטר.',a:'62 סמ״ק',w:['620 סמ״ק','6.2 סמ״ק','62,000 סמ״ק'],h:'מליטר לסמ״ק: יחידה גדולה לקטנה, אז כופלים ב־1,000.'},
+ {q:'מסה זהה, אבל הנפח 106 במקום 62 סמ״ק. מה המסקנה?',a:'הכתר שבארון עשוי מחומר אחר. הוא מזויף!',w:['זה אותו כתר, הוא פשוט התרחב','המאזניים שקרו, כי מסה משתנה בלילה','כוח הכבידה במוזיאון נחלש'],h:'אותה כמות חומר תופסת הרבה יותר מקום. זהב לא מתנהג ככה.'},
+ {q:'הכתר המקורי עדיין בבניין, טבול במים. כתר של 62 סמ״ק מעלה את המים בדיוק ב־62 סמ״ק. באיזה כלי הוא מסתתר?',tab:1,a:'בכד של הקוסם אפס',w:['בקומקום של פרופסור שקל','באקווריום של ד״ר נפחי','במשפך של גברת חממה'],h:'מעבירים את נפח הערב לסמ״ק, ומחסירים אותו מנפח הבוקר. מי עלה בדיוק ב־62?'}];
+function finale(i){const s=FIN[i],opts=shuffle([s.a,...s.w]);if(!i)SFX.gavel();
+  setView(`<div class="paper" style="margin-bottom:18px"><div class="wit"><span>🔎</span>פותרים את התעלומה: ${i+1} מתוך ${FIN.length}</div><div class="qt">${fx(s.q)}</div>${s.tab?WTR:''}<div class="opts">${opts.map((o,j)=>`<button class="opt" data-i="${j}"><span class="k">${j+1}</span><span>${fx(o)}</span></button>`).join('')}</div><div id="fb"></div></div>${boardHtml('לוח הראיות')}`);
+  let done=false;const ans=j=>{const b=$$('.opt')[j];if(done||!b||b.disabled)return;const fb=$('#fb');if(opts[j]!==s.a){SFX.bad();b.classList.add('bad');b.disabled=true;fb.className='fb no';fb.innerHTML='<b class="h">עוד מבט אחד בראיות</b>'+fx(s.h);return}
+    done=true;b.classList.add('good');$$('.opt').forEach(x=>x.disabled=true);SFX.ok();setTimeout(()=>i<FIN.length-1?finale(i+1):solved(),900)};
+  $$('.opt').forEach((b,j)=>b.onclick=()=>ans(j));keyHandler=e=>{if(/^[1-4]$/.test(e.key))ans(+e.key-1)}}
+function solved(){save.solved=true;persist();playSong('win');keyHandler=null;toggleCalc(false);
+  setView(`<div class="paper center"><h2 style="margin-top:0;font-size:32px">התעלומה נפתרה</h2><svg viewBox="0 0 200 130" style="width:220px">${crown(100,104,1)}</svg><p style="font-size:20px"><b>זה היה הקוסם אפס!</b></p>
+  <p>הוא רצה להתאמן על הקסם "הכתר הנעלם", אז הכין כתר מעופרת מצופה זהב ודאג שהמסה תהיה זהה בדיוק. הוא שכח דבר אחד: עופרת תופסת יותר מקום מזהב. הכתר האמיתי חיכה בכד הקסמים שלו, בתוך 3 ליטר מים.</p>
+  <p>"חשבתי שאף אחד לא ימדוד נפח", הוא מלמל והחזיר את הכתר לארון.</p>
+  <p><b>${esc(save.name)}, פתרת את זה עם מסה, נפח והמרת יחידות. בהצלחה במבחן!</b></p><div class="row c"><button class="btn" id="ct">לתעודה</button><button class="btn line" id="bb">למוזיאון</button></div></div>`);$('#ct').onclick=openCert;$('#bb').onclick=goBoard}
+
+/* ================= study sheet ================= */
+const H=s=>`<span class="h1">${s}</span>`,M=s=>`<bdi dir="ltr" style="white-space:nowrap">${s}</bdi>`;
+const ladder=(u,cl)=>`<div class="ladder ${cl||''}">${u.map((x,i)=>(i?`<span>${H('× 1,000 ←')}<br>${H('→ ÷ 1,000')}</span>`:'')+`<b>${x}</b>`).join('')}</div>`;
+function studyHtml(){return [
+['s1','גוף, חומר ומסה',`<ul><li><b>גוף</b> הוא כל דבר, חי או דומם, ${H('העשוי מחומר')}. גם מים וגם אוויר.</li><li>כל גוף מאופיין ב${H('צורה, נפח ומסה')}.</li></ul><div class="def"><b>מסה</b> היא ${H('כמות החומר בגוף')}.</div>
+ <ul><li>יחידות: ${H('מיליגרם (מ״ג), גרם (גר׳), קילוגרם (ק״ג), טונה')}.</li><li>מכשיר מדידה: ${H('מאזני כפות')}.</li><li>המסה ${H('קבועה')} כל עוד לא הוספנו או גרענו חומר.</li></ul>`],
+['s2','מסה מול משקל',`<table class="tb"><tr><th></th><th>מסה</th><th>משקל</th></tr><tr><td>תיאור</td><td>${H('כמות החומר בגוף. תכונה של הגוף עצמו.')}</td><td>${H('כוח הכבידה הפועל על הגוף. תלוי בסביבה.')}</td></tr><tr><td>קבוע או משתנה?</td><td>${H('קבועה, כל עוד לא שינינו את כמות החומר')}</td><td>${H('משתנה לפי המסה ולפי כוח הכבידה')}</td></tr><tr><td>כלי מדידה</td><td>${H('מאזני כפות')}</td><td>${H('מד כוח (מאזני קפיץ)')}</td></tr><tr><td>יחידות</td><td>${H('גרם, ק״ג, טונה')}</td><td>${H('ניוטון')}</td></tr></table>
+ <ul><li><b>על הירח</b> כוח הכבידה קטן בערך פי ${H('6')}. המשקל קטן פי 6, המסה ${H('לא משתנה')}.</li><li><b>בחלל</b>, במקום שבו הכבידה אפסית, המשקל אפסי והמסה עדיין לא משתנה.</li><li><b>המשקל הביתי</b> מודד ${H('כוח')}, אבל מתרגם אותו למסה.</li></ul>`],
+['s3','איך מודדים מסה',`<div class="two"><div class="cell"><b>מוצק</b>מניחים על מאזני כפות ומוסיפים אבני מסה עד שמאוזן. מסת הגוף = ${H('סכום אבני המסה')}.${balSvg('apple',[100,50,20])}<p class="center" style="margin:0">${M('100 + 50 + 20 = 170')} גר׳</p></div>
+ <div class="cell"><b>נוזל או גז</b><ol class="steps"><li>${H('שוקלים את הכלי הריק')}</li><li>${H('שוקלים את הכלי עם הנוזל או הגז')}</li><li>${H('מחסירים: מלא פחות ריק')}</li></ol>${dig([['50',{lv:0,lab:'ריק'}],['400',{lv:58,lab:'עם נוזל'}]])()}<p class="center" style="margin:0">${M('400 − 50 = 350')} גר׳</p></div></div>`],
+['s4','חוק שימור המסה',`<div class="def">במערכת <b>סגורה</b> המסה הכוללת ${H('לא משתנה')} בתהליך.</div><ul><li><b>מערכת סגורה:</b> ${H('חומר לא נכנס ולא יוצא')}. למשל בקבוק עם פקק.</li><li><b>מערכת פתוחה:</b> ${H('חומר יכול לצאת או להיכנס')}, ואז המאזניים מראים מסה אחרת. החומר לא נעלם, הוא יצא.</li><li><b>המסה (חומר שנמס במים):</b> 200 גר׳ מים ו־15 גר׳ סוכר הם ${H('215 גר׳')} תמיסה.</li><li><b>התכה וקיפאון:</b> 50 גר׳ קרח שנמס בכלי סגור הם ${H('50 גר׳')} מים.</li><li><b>שינוי צורה או חלוקה</b> של פלסטלינה: המסה הכוללת ${H('לא משתנה')}.</li></ul>`],
+['s5','נפח: הגדרה, יחידות וכלים',`<div class="def"><b>נפח</b> הוא ${H('המקום שגוף תופס במרחב')}.</div><ul><li>יחידות: ${H('סמ״ק, מ״ל, ליטר, מ״ק (קוב)')}.</li><li>1 סמ״ק = ${H('1 מ״ל')}</li><li>1 ליטר = ${H('1,000 מ״ל')}</li><li>1 מ״ק = ${H('1,000 ליטר')}</li><li>כלים: ${H('משורה, כוס כימית, מזרק')}. לגוף הנדסי: ${H('סרגל או סרט מדידה')}.</li></ul>`],
+['s6','איך מודדים נפח',`<div class="two"><div class="cell"><b>תיבה</b>${H('אורך × רוחב × גובה')}${boxPic(5,4,3)()}<p class="center" style="margin:0">${M('5 × 4 × 3 = 60')} סמ״ק</p></div>
+ <div class="cell"><b>נוזל</b>במשורה, בגובה העין, קוראים ב${H('נקודה הנמוכה ביותר')} של פני הנוזל.${cyl([[64,{col:'#a56bc4',lab:'64 מ״ל'}]])()}</div>
+ <div class="cell"><b>מוצק בלי צורה מוגדרת</b><ol class="steps"><li>${H('קוראים את נפח המים')}</li><li>${H('משקיעים את הגוף וקוראים שוב')}</li><li>${H('מחסירים')}</li></ol>${cyl([[50,{lab:'50'}],[60,{obj:'key',lab:'60'}]])()}<p class="center" style="margin:0">${M('60 − 50 = 10')} סמ״ק</p></div>
+ <div class="cell"><b>גוף צף</b><ol class="steps"><li>${H('משקיעים אותו בעזרת משקולת')}</li><li>${H('מודדים את הגוף והמשקולת יחד')}</li><li>${H('מודדים את המשקולת לבד')}</li><li>${H('מחסירים את המשקולת')}</li></ol>${cyl([[56,{obj:'load',lab:'משקולת'}],[78,{obj:'both',lab:'יחד'}]])()}<p class="center" style="margin:0">${M('78 − 56 = 22')} סמ״ק</p></div></div>`],
+['s7','המרת יחידות',`<div class="def">מיחידה <b>גדולה לקטנה</b>: ${H('כופלים')}. מיחידה <b>קטנה לגדולה</b>: ${H('מחלקים')}.</div><p><b>מסה</b> (מהגדולה לקטנה):</p>${ladder(['טונה','ק״ג','גר׳','מ״ג'])}<p><b>נפח</b>:</p>${ladder(['מ״ק','ליטר','מ״ל = סמ״ק'],'v')}
+ <table class="tb"><tr><th>דוגמה</th><th>במחשבון</th></tr>${[[3,'ק״ג','גר׳'],[4500,'גר׳','ק״ג'],[2.5,'טונה','ק״ג'],[600,'מ״ג','גר׳'],[4.2,'ליטר','סמ״ק'],[750,'סמ״ק','ליטר']].map(x=>{const h=convHow(...x);return`<tr><td>${fmt(x[0])} ${x[1]} = ${H(fmt(h.a)+' '+x[2])}</td><td>${M(`${fmt(x[0])} ${h.op} 1,000 = ${fmt(h.a)}`)}</td></tr>`}).join('')}</table>
+ <ul><li>לפני שמשווים, מחברים או מחסירים: ${H('מעבירים הכול לאותה יחידה')}.</li><li>בדיקת היגיון: עברתם ליחידה קטנה? המספר צריך ${H('לגדול')}.</li><li>במחשבון מקלידים נקודה עשרונית, ובלי הפסיק של האלפים.</li></ul>`],
+['s8','הכול בטבלה אחת',`<div class="scroll" style="overflow-x:auto"><table class="tb"><tr><th></th><th>מסה</th><th>משקל</th><th>נפח</th></tr><tr><td>מה זה</td><td>${H('כמות החומר')}</td><td>${H('כוח הכבידה על הגוף')}</td><td>${H('המקום במרחב')}</td></tr><tr><td>יחידות</td><td>${H('מ״ג, גר׳, ק״ג, טונה')}</td><td>${H('ניוטון')}</td><td>${H('סמ״ק, מ״ל, ליטר, מ״ק')}</td></tr><tr><td>כלי</td><td>${H('מאזני כפות')}</td><td>${H('מד כוח')}</td><td>${H('משורה, כוס כימית, מזרק, סרגל')}</td></tr></table></div>`]]}
+let quizOn=false;
+function openStudy(at){SFX.page();const S=studyHtml();
+  $('#ov').innerHTML=`<div class="in"><div class="paper st ${quizOn?'quiz':''}" id="sp"><div class="ohead"><h2>כל החומר למבחן</h2><button class="btn lamp" id="qz">${quizOn?'להציג הכול':'להסתיר ולבחון את עצמי'}</button><button class="btn line" id="cl">סגירה</button></div><div class="jump">${S.map(s=>`<button data-j="${s[0]}">${s[1]}</button>`).join('')}</div>${S.map(s=>`<section id="${s[0]}" style="scroll-margin-top:90px"><h3>${s[1]}</h3>${s[2]}</section>`).join('')}</div></div>`;
+  const ov=$('#ov');ov.classList.add('on');ov.scrollTop=0;if(typeof at==='string')$('#'+at).scrollIntoView();
+  const hide=()=>$$('#sp .h1').forEach(h=>h.classList.toggle('hid',quizOn));hide();$$('#sp .h1').forEach(h=>h.onclick=()=>h.classList.remove('hid'));
+  $$('.jump button').forEach(b=>b.onclick=()=>$('#'+b.dataset.j).scrollIntoView({behavior:'smooth'}));
+  $('#qz').onclick=()=>{quizOn=!quizOn;$('#sp').classList.toggle('quiz',quizOn);$('#qz').textContent=quizOn?'להציג הכול':'להסתיר ולבחון את עצמי';hide();if(quizOn)toast('לחיצה על כתם חושפת את התשובה')};$('#cl').onclick=closeOv}
+function closeOv(){$('#ov').classList.remove('on')}
+function openNotebook(){SFX.page();const ms=save.miss||{};const ent=id=>{const q=qById(id);return q?`<div class="ent"><b>${fx(q.q)}</b> ${q.big?fx(q.big):''}${q.pic?q.pic():''}<br><span class="a">${fx(q.ansText)}</span><br><span class="mut">${fx(q.e)}</span></div>`:''};const mi=Object.keys(ms);
+  $('#ov').innerHTML=`<div class="in"><div class="paper st"><div class="ohead"><h2>הפנקס שלי</h2><button class="btn line" id="cl">סגירה</button></div>${mi.length?`<h3>טעויות שכדאי לחזור עליהן</h3>${mi.map(ent).join('')}`:''}${MAIN.map(c=>{const ids=(save.nb[c.k]||[]).filter(i=>!ms[i]);return ids.length?`<h3>${esc(c.name)}</h3>${ids.map(ent).join('')}`:''}).join('')||(mi.length?'':'<p>כאן יופיעו כל השאלות שכבר ענית עליהן, עם ההסברים.</p>')}</div></div>`;
+  $('#ov').classList.add('on');$('#ov').scrollTop=0;$('#cl').onclick=closeOv}
+
+/* ================= המעבדה ================= */
+const LABT={conv:0,mass:1,measm:1,weight:1,measv:2,vol:2};
+const LAB={tab:0,streak:0,best:0};
+function openLab(t){SFX.page();$('#ov').innerHTML=`<div class="in"><div class="paper st"><div class="ohead"><h2>המעבדה</h2><button class="btn line" id="cl">סגירה</button></div><div class="tabs" id="lt">${['מאמן המרות','מאזני כפות','משורה'].map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}</div><div id="lb"></div></div></div>`;
+  $('#ov').classList.add('on');$('#ov').scrollTop=0;$('#cl').onclick=closeOv;$$('#lt button').forEach(b=>b.onclick=()=>labTab(+b.dataset.i));labTab(t||0)}
+function labTab(i){LAB.tab=i;$$('#lt button').forEach((b,j)=>b.classList.toggle('on',i===j));[labConv,labBal,labCyl][i]()}
+const labRec=(k,q,a,c,ok,t0)=>recAnswer({t:Date.now(),k,q:'מעבדה: '+q,a,c,ok,ms:Date.now()-t0});
+// מאמן אינסופי: קודם בוחרים כופלים או מחלקים, ואז מחשבים
+const PAIRS=[['ק״ג','גר׳'],['גר׳','ק״ג'],['טונה','ק״ג'],['ק״ג','טונה'],['גר׳','מ״ג'],['מ״ג','גר׳'],['ליטר','סמ״ק'],['סמ״ק','ליטר'],['ליטר','מ״ל'],['מ״ל','ליטר'],['מ״ק','ליטר'],['ליטר','מ״ק']];
+let lastP=-1;
+function labConv(){let p;do p=R(0,PAIRS.length-1);while(p===lastP);lastP=p;const[f,t]=PAIRS[p],up=UN[f][1]>UN[t][1];
+  const v=+(up?pick([R(2,30),R(11,95)/10,R(1,9)/10,R(1,99)/100,R(101,999)/100]):pick([R(2,40)*1000,R(11,99)*100,R(2,99)*10,R(101,999)])).toPrecision(6);
+  const it=cv(v,f,t),h=convHow(v,f,t),t0=Date.now();
+  $('#lb').innerHTML=`<p class="mut" style="margin:12px 0 0">רצף נכונות: <b>${LAB.streak}</b> · שיא: <b>${save.bestStreak||0}</b></p><div class="big">${fx(it.big)}</div><p style="margin:14px 0 0"><b>1. מה עושים?</b></p><div class="opts two" style="margin-top:8px"><button class="opt" data-o="×">כופלים ב־1,000</button><button class="opt" data-o="÷">מחלקים ב־1,000</button></div><div id="l2"></div><div id="lf"></div>`;
+  let slip=false;$$('#lb .opt').forEach(b=>b.onclick=()=>{if($('#tin2'))return;if(b.dataset.o!==h.op){slip=true;b.classList.add('bad');b.disabled=true;SFX.bad();$('#lf').className='fb no';$('#lf').innerHTML=`<b class="h">רגע</b>${f} היא יחידה ${up?'גדולה':'קטנה'} מ${t}. לכן צריך ${up?'יותר':'פחות'} יחידות, והמספר ${up?'גדל':'קטן'}.`;return}
+    b.classList.add('good');$$('#lb .opt').forEach(x=>x.disabled=true);SFX.click();$('#lf').className='';$('#lf').innerHTML='';
+    $('#l2').innerHTML=`<p style="margin:14px 0 0"><b>2. כמה יוצא?</b></p>${numBox(it).replace('id="tin"','id="tin2"')}<div class="row"><button class="btn lamp" id="lgo">לבדיקה</button></div>`;$('#l2 #kc').onclick=()=>toggleCalc();if(innerWidth>700)$('#tin2').focus();
+    const go=()=>{const x=readNum($('#tin2').value);if(x==null)return;const ok=same(x,it.a),all=ok&&!slip;$('#tin2').disabled=true;$('#tin2').classList.add(ok?'good':'bad');$('#lgo').remove();LAB.streak=all?LAB.streak+1:0;if(LAB.streak>(save.bestStreak||0))save.bestStreak=LAB.streak;persist();ok?SFX.ok():SFX.bad();
+      labRec('conv',it.big,slip?'בחירה שגויה בין כפל לחילוק, ואז '+fmt(x)+' '+t:fmt(x)+' '+t,withU(it),all,t0);
+      $('#lf').className='fb '+(ok?'ok':'no');$('#lf').innerHTML=`<b class="h">${ok?'נכון!':'לא בדיוק'}</b>${ok?'':whyWrong(it,x)}${fx(it.e)}<div class="row"><button class="btn" id="lnx">עוד אחת</button></div>`;$('#lnx').onclick=()=>labTab(0);$('#lnx').focus()};
+    $('#lgo').onclick=go;$('#tin2').onkeydown=e=>{if(e.key==='Enter'){e.stopPropagation();go()}}})}
+const STN=[500,200,200,100,50,20,20,10,5,2,2,1],THINGS=[['apple','התפוח',120,260],['book','הספר',310,690],['ball','הכדור',150,480],['box','החבילה',400,900],['crown','כתר הצעצוע',180,560]];
+function labBal(){const o=pick(THINGS),m=R(o[2],o[3]),t0=Date.now();let on=[],moon=false,ang=null,done=false,raf=0;
+  $('#lb').innerHTML=`<p style="margin:12px 0 0">מוסיפים אבני מסה (בגרמים) עד שהכפות מאוזנות. לחיצה על אבן שכבר על הכף מורידה אותה.</p><div id="bs"></div><p class="msg" id="bm"></p><div class="stns" id="bt"></div><div id="bq"></div><div class="def" style="font-size:16px"><button class="btn line" id="mo" style="padding:6px 14px;font-size:16px"></button> <span id="mt2"></span></div>`;
+  const sum=()=>on.reduce((s,i)=>s+STN[i],0);
+  const draw=()=>{const d=sum()-m,tg=d===0?0:Math.sign(d)*Math.min(15,2.5+Math.abs(d)/14);cancelAnimationFrame(raf);const list=on.map(i=>STN[i]).sort((a,b)=>b-a);const from=ang==null||matchMedia('(prefers-reduced-motion:reduce)').matches?tg:ang,s0=performance.now();
+    const step=n=>{const p=Math.min(1,(n-s0)/350);ang=from+(tg-from)*(1-(1-p)**3);const bs=$('#bs');if(!bs)return;bs.innerHTML=balSvg(o[0],list,ang);if(p<1)raf=requestAnimationFrame(step)};step(s0);
+    $('#bt').innerHTML=STN.map((s,i)=>`<button class="stn" data-i="${i}" style="${on.includes(i)?'opacity:.45;border-style:dashed':''}" aria-pressed="${on.includes(i)}">${s}</button>`).join('');
+    $$('#bt .stn').forEach(b=>b.onclick=()=>{if(done)return;const i=+b.dataset.i;on=on.includes(i)?on.filter(x=>x!==i):[...on,i];SFX.click();draw()});
+    $('#bm').textContent=d===0?'מאוזן! עכשיו מחברים את אבני המסה:':!on.length?`מה המסה של ${o[1]}?`:d<0?`${o[1]} עדיין כבד יותר`:'אבני המסה כבדות יותר';
+    if(d===0&&!done){done=true;SFX.ok();$('#bq').innerHTML=`${numBox({u:'גר׳'}).replace('id="tin"','id="tin2"').replace('class="nrow"','class="nrow" style="justify-content:center"')}<div class="row c"><button class="btn lamp" id="lgo">לבדיקה</button></div><div id="lf"></div>`;$('#bq #kc').onclick=()=>toggleCalc();
+      const go=()=>{const x=readNum($('#tin2').value);if(x==null)return;const ok=x===m;$('#tin2').disabled=true;$('#lgo').remove();ok?SFX.stamp():SFX.bad();labRec('measm',`מסת ${o[1]} במאזני כפות`,fmt(x)+' גר׳',fmt(m)+' גר׳',ok,t0);$('#lf').className='fb '+(ok?'ok':'no');$('#lf').innerHTML=`<b class="h">${ok?'מדויק!':'לא בדיוק'}</b>${fx(list.join(' + ')+' = '+fmt(m))} גר׳<div class="row"><button class="btn" id="lnx">גוף חדש</button></div>`;$('#lnx').onclick=()=>labTab(1)};
+      $('#lgo').onclick=go;$('#tin2').onkeydown=e=>{if(e.key==='Enter'){e.stopPropagation();go()}}}};
+  const world=()=>{$('#mo').textContent=moon?'לחזור לכדור הארץ':'לטוס לירח';$('#mt2').innerHTML=moon?`<b>אנחנו על הירח.</b> המאזניים לא זזו, כי הכבידה נחלשה בשני הצדדים. מד כוח היה מראה כאן ${fmt(+(m/600).toFixed(1))} ניוטון בערך. המסה? אותה מסה.`:`אנחנו על כדור הארץ. מד כוח היה מראה ${fmt(+(m/100).toFixed(1))} ניוטון בערך. מה יקרה על הירח?`};
+  $('#mo').onclick=()=>{moon=!moon;SFX.page();world()};world();draw()}
+function labCyl(){const kind=pick(['read','rock','key','float','box']),t0=Date.now(),ev=n=>n*2;let it;
+  if(kind==='read'){const a=ev(R(8,48));it={q:'מה נפח הנוזל?',pic:cyl([[a,{col:pick(['#a56bc4',WAT,'#e58b2f']),lab:'מ״ל'}]]),a,u:'מ״ל',e:`הנקודה הנמוכה ביותר נמצאת ב־${a} מ״ל. כל קו קטן שווה 2 מ״ל.`}}
+  else if(kind==='float'){const w=ev(R(12,20)),l=ev(R(5,9)),x=ev(R(7,15));it={q:'גוף צף: מה נפח קוביית העץ?',pic:cyl([[w,{lab:'מים'}],[w+l,{obj:'load',lab:'עם משקולת'}],[w+l+x,{obj:'both',lab:'משקולת ועץ'}]]),a:x,u:'סמ״ק',e:`מחסירים את המצב עם המשקולת לבדה: ${w+l+x} − ${w+l} = ${x}`}}
+  else if(kind==='box'){const a=R(3,12),b=R(2,9),c=R(2,8);it={q:'מה נפח התיבה?',pic:boxPic(a,b,c),a:a*b*c,u:'סמ״ק',e:`אורך × רוחב × גובה: ${a} × ${b} × ${c} = ${a*b*c}`}}
+  else{const w=ev(R(17,28)),x=ev(R(4,18));it={q:kind==='key'?'מה נפח המפתח?':'מה נפח האבן?',pic:cyl([[w,{lab:'לפני'}],[w+x,{obj:kind,lab:'אחרי'}]]),a:x,u:'סמ״ק',e:`מחסירים: ${w+x} − ${w} = ${x}`}}
+  $('#lb').innerHTML=`<p class="qt" style="margin:14px 0 0">${it.q}</p>${it.pic()}${numBox(it).replace('id="tin"','id="tin2"').replace('class="nrow"','class="nrow" style="justify-content:center"')}<div class="row c"><button class="btn lamp" id="lgo">לבדיקה</button></div><div id="lf"></div>`;$('#lb #kc').onclick=()=>toggleCalc();
+  const go=()=>{const x=readNum($('#tin2').value);if(x==null)return;const ok=same(x,it.a);$('#tin2').disabled=true;$('#tin2').classList.add(ok?'good':'bad');$('#lgo').remove();ok?SFX.ok():SFX.bad();labRec('measv',it.q,fmt(x)+' '+it.u,withU(it),ok,t0);$('#lf').className='fb '+(ok?'ok':'no');$('#lf').innerHTML=`<b class="h">${ok?'נכון!':'לא בדיוק'}</b>${fx(it.e)}<div class="row"><button class="btn" id="lnx">עוד מדידה</button></div>`;$('#lnx').onclick=()=>labTab(2);$('#lnx').focus({preventScroll:true});$('#lf').scrollIntoView({block:'nearest'})};
+  $('#lgo').onclick=go;$('#tin2').onkeydown=e=>{if(e.key==='Enter'){e.stopPropagation();go()}}}
+
+/* ================= certificate ================= */
+async function drawCert(){try{await Promise.all([document.fonts.load('40px "Secular One"','א'),document.fonts.load('500 20px Rubik','א')])}catch(e){}
+  const w=1200,h=820,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#6b1a30';x.fillRect(0,0,w,h);x.fillStyle='#c9962f';x.fillRect(26,26,w-52,h-52);x.fillStyle='#7a5310';x.fillRect(42,42,w-84,h-84);
+  x.fillStyle='#fffaf0';x.fillRect(48,48,w-96,h-96);x.textAlign='center';x.direction='rtl';const T=(t,y,f,col)=>{x.font=f;x.fillStyle=col;x.fillText(t,w/2,y)};
+  x.save();x.translate(w/2,150);x.fillStyle='#f2c14e';x.strokeStyle='#8a5a12';x.lineWidth=4;x.beginPath();x.moveTo(-60,0);[[-74,-56],[-38,-28],[0,-70],[38,-28],[74,-56],[60,0]].forEach(p=>x.lineTo(...p));x.closePath();x.fill();x.stroke();x.restore();
+  T('תעודת חוקר מדידות',235,'58px "Secular One"','#2b1820');T('מוענקת ל',282,'500 25px Rubik','#6d545c');T(save.name||'',360,'72px "Secular One"','#b3263f');
+  T('על מדידת מסה, משקל ונפח ועל פתרון תעלומת הכתר',420,'500 27px Rubik','#2b1820');
+  x.font='500 24px Rubik';MAIN.forEach((m,i)=>{const col=i%2,y=490+Math.floor(i/2)*46,rx=i===6?w/2+190:col?w/2-40:w-130;x.textAlign='right';x.fillStyle='#2b1820';x.fillText(m.name,rx,y);x.textAlign='left';x.fillStyle='#a86400';x.fillText(stars(m.k),rx-380,y)});
+  x.textAlign='center';T(new Date().toLocaleDateString('he-IL'),730,'500 20px Rubik','#6d545c');return c}
+async function openCert(){SFX.page();$('#ov').innerHTML=`<div class="in" id="cert"><img id="ci" alt="תעודת חוקר מדידות"><div class="row c"><button class="btn" id="dl" hidden>הורדת התעודה</button><button class="btn line" id="cl">סגירה</button></div><p class="center">אפשר גם ללחוץ לחיצה ארוכה, או קליק ימני, ולשמור את התמונה.</p></div>`;
+  $('#ov').classList.add('on');$('#cl').onclick=()=>{closeOv();goBoard()};const c=await drawCert(),u=c.toDataURL('image/png');$('#ci').src=u;const fn='science-certificate.png';
+  let dl=null;if(window.claude&&window.claude.use)try{dl=await window.claude.use('downloads')}catch(e){}const b=$('#dl');if(!b)return;
+  if(dl){b.hidden=false;b.onclick=()=>c.toBlob(async bl=>{try{await dl.save({filename:fn,data:bl})}catch(e){toast('ההורדה לא הושלמה')}})}
+  else if(!(window.claude&&window.claude.use)){b.hidden=false;b.onclick=()=>{const a=document.createElement('a');a.href=u;a.download=fn;a.click()}}}
+
+/* ================= לוח הורים ================= */
+
+let pAll={sessions:[],src:'local'},pPlayer='';
+const pname=s=>(String(s.player||'').trim()||'ללא שם');
+const tname=k=>(CK[k]||{}).name?(CK[k].name+' – '+CK[k].sub):k;
+const fmtD=t=>new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'});
+const fmtDT=t=>new Date(t).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+const pctCol=p=>p>=80?'#36c36b':p>=60?'#e0b030':'#e05050';
+async function openParent(){$('#parent').classList.add('on');renderParent(Object.values(log.sessions),'local');
+  if(backend==='firebase'){const u=fbAuth.currentUser;if(!u||u.isAnonymous){renderParent(Object.values(log.sessions),'login');return}}
+  if(db){renderParent(Object.values(log.sessions),'loading');try{const snap=await db.collection('sessions').orderBy('last','desc').limit(600).get();const m={};Object.values(log.sessions).forEach(s=>m[s.id]=s);
+    snap.docs.forEach(d=>{const v=d.data();if(v&&v.id&&v.game==='science'){if(!m[v.id]||(v.answers||[]).length>(m[v.id].answers||[]).length)m[v.id]=v}});renderParent(Object.values(m),'cloud')}
+    catch(e){renderParent(Object.values(log.sessions),e&&e.code==='permission-denied'?'denied':'error')}}}
+function closeParent(){$('#parent').classList.remove('on');if(location.hash==='#parents'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}}
+addEventListener('hashchange',()=>{if(location.hash==='#parents')openParent()});
+function renderParent(sessions,src){pAll={sessions,src};
+  const allS=sessions.filter(s=>s&&Array.isArray(s.answers)&&s.game==='science').sort((a,b)=>b.start-a.start);
+  const PL={};allS.forEach(s=>{const n=pname(s);const p=PL[n]||(PL[n]={name:n,n:0,c:0,last:0,ms:0,wins:new Set(),per:{}});s.answers.forEach(a=>{p.n++;if(a.ok)p.c++;const t=p.per[a.k]||(p.per[a.k]={n:0,c:0});t.n++;if(a.ok)t.c++});p.last=Math.max(p.last,s.last||s.start);p.ms+=Math.min(3*3600e3,Math.max(0,(s.last||s.start)-s.start));(s.battles||[]).forEach(b=>{if(b.res==='win')p.wins.add(b.k)})});
+  const players=Object.values(PL).sort((a,b)=>b.last-a.last);if(pPlayer&&!PL[pPlayer])pPlayer='';
+  const ss=pPlayer?allS.filter(s=>pname(s)===pPlayer):allS;const ans=[];ss.forEach(s=>s.answers.forEach(a=>ans.push({...a,player:pname(s)})));ans.sort((a,b)=>a.t-b.t);
+  const total=ans.length,corr=ans.filter(a=>a.ok).length,pc=total?Math.round(corr/total*100):0;const mins=Math.round(ss.reduce((m,s)=>m+Math.min(3*3600e3,Math.max(0,(s.last||s.start)-s.start)),0)/60000);
+  const per={};MAIN.forEach(c=>per[c.k]={n:0,c:0,last:0});ans.forEach(a=>{const p=per[a.k];if(!p)return;p.n++;if(a.ok)p.c++;p.last=Math.max(p.last,a.t)});
+  const weak=MAIN.filter(c=>per[c.k].n>=4&&per[c.k].c/per[c.k].n<0.7).map(c=>c.sub);const none=MAIN.filter(c=>!per[c.k].n).map(c=>c.sub);
+  const mistakes=ans.filter(a=>!a.ok).slice(-30).reverse();
+  const who=backend==='firebase'&&fbAuth&&fbAuth.currentUser&&!fbAuth.currentUser.isAnonymous?esc(fbAuth.currentUser.email):'';
+  const chip={login:'<span class="chip">💾 מוצגים רק נתוני המכשיר הזה</span> <button class="pbtn" id="pLogin">🔐 התחברות עם Google כדי לראות את כל התלמידים</button>',denied:`<span class="chip">⛔ החשבון ${who} לא מורשה</span> <button class="pbtn" id="pLogout">התנתקות</button>`,cloud:`<span class="chip ok">☁️ מסונכרן – נתונים מכל המכשירים</span>${who?` <span class="chip">מחובר: ${who}</span> <button class="pbtn" id="pLogout">התנתקות</button>`:''}`,loading:'<span class="chip">טוען…</span>',local:'<span class="chip">💾 נתונים מהמכשיר הזה</span>',error:'<span class="chip">לא הצלחתי לקרוא מהענן</span>'}[src]||'';
+  $('#pw').innerHTML=`<div class="ptop"><h1>👪 לוח מעקב: מדעים</h1><span class="sp"></span><button class="pbtn" id="pRefresh">רענן</button><button class="pbtn" id="pClose">חזרה למשחק ✕</button></div><div>${chip}</div>
+  <h2>תלמידים (${players.length})</h2>${players.length?`<table class="pt"><tr><th>שם</th><th>שאלות</th><th>הצלחה</th><th>דקות</th><th>חדרים שנפתרו</th><th>תרגול אחרון</th><th></th></tr>${players.map(p=>{const q=p.n?Math.round(p.c/p.n*100):0;return `<tr><td><b>${esc(p.name)}</b></td><td>${p.n}</td><td>${p.n?`<b style="color:${pctCol(q)}">${q}%</b>`:'—'}</td><td>${Math.round(p.ms/60000)}</td><td>${p.wins.size} / ${CASES.length}</td><td class="muted">${fmtD(p.last)}</td><td><button class="pbtn pick" data-p="${esc(p.name)}">${p.name===pPlayer?'מוצג ✓':'הצג'}</button></td></tr>`}).join('')}</table>`:'<div class="muted">עוד אף אחד לא שיחק.</div>'}
+  <div class="pview"><span>מציג נתונים של:</span><select id="pSel"><option value="">כל התלמידים</option>${players.map(p=>`<option value="${esc(p.name)}" ${p.name===pPlayer?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+  <div class="cards"><div class="card"><b>${total}</b><span>שאלות שנענו</span></div><div class="card"><b style="color:${total?pctCol(pc):'#fff'}">${total?pc+'%':'—'}</b><span>תשובות נכונות</span></div><div class="card"><b>${mins}</b><span>דקות תרגול</span></div></div>
+  <div class="rec">${total?`${weak.length?`<div>🔴 <b>כדאי לחזק:</b> ${weak.join(', ')}</div>`:''}${none.length?`<div>⚪ <b>עוד לא תורגל:</b> ${none.join(', ')}</div>`:''}${!weak.length&&!none.length?'<div>👏 כל הנושאים תורגלו ואין נושא חלש במיוחד.</div>':''}`:'<div>עוד אין נתונים.</div>'}</div>
+  <h2>לפי נושא</h2><table class="pt"><tr><th>נושא</th><th>שאלות</th><th>נכונות</th><th style="width:34%">הצלחה</th><th>אחרון</th></tr>${MAIN.map(c=>{const p=per[c.k];const q=p.n?Math.round(p.c/p.n*100):0;return `<tr><td><b>${esc(c.sub)}</b></td><td>${p.n}</td><td>${p.c}</td><td>${p.n?`<div style="display:flex;align-items:center;gap:8px"><div class="pbar" style="flex:1"><i style="width:${q}%;background:${pctCol(q)}"></i></div><b style="color:${pctCol(q)}">${q}%</b></div>`:'<span class="muted">—</span>'}</td><td class="muted">${p.last?fmtD(p.last):'—'}</td></tr>`}).join('')}</table>
+  <h2>טעויות אחרונות</h2>${mistakes.length?`<table class="pt mist"><tr><th>מתי</th><th>שחקן</th><th>נושא</th><th>ענה</th><th>נכון</th></tr>${mistakes.map(a=>`<tr><td class="muted">${fmtDT(a.t)}</td><td><b>${esc(a.player)}</b></td><td>${esc((CK[a.k]||{}).sub||a.k)}<br><span class="muted">${fx(a.q)}</span></td><td>${fx(a.a)}</td><td>${fx(a.c)}</td></tr>`).join('')}</table>`:'<div class="muted">אין טעויות להצגה.</div>'}`;
+  $('#pClose').onclick=closeParent;$('#pRefresh').onclick=openParent;$('#pSel').onchange=e=>{pPlayer=e.target.value;renderParent(pAll.sessions,pAll.src)};
+  $$('.pick').forEach(b=>b.onclick=()=>{pPlayer=b.dataset.p===pPlayer?'':b.dataset.p;renderParent(pAll.sessions,pAll.src)});
+  if($('#pLogin'))$('#pLogin').onclick=async()=>{try{await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());openParent()}catch(e){alert0('ההתחברות לא הצליחה')}};
+  if($('#pLogout'))$('#pLogout').onclick=async()=>{try{await fbAuth.signOut();await fbAuth.signInAnonymously()}catch(e){}openParent()};
+}
+function alert0(m){toast(m)}
+
+/* boot */
+renderTop();goTitle();if(location.hash==="#parents")openParent();
+
+</script>
+</body>
+</html>
