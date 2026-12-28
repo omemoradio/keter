@@ -4,3 +4,10 @@
 
 - המשחק: https://omemoradio.github.io/keter/
 - לוח מעקב להורים: https://omemoradio.github.io/keter/#parents
+
+## המרות, מההתחלה
+
+תרגול המרת יחידות של מסה ונפח, בשישה שלבים.
+
+- התרגול: https://omemoradio.github.io/keter/hamarot/
+- לוח מעקב: https://omemoradio.github.io/keter/hamarot/#parents

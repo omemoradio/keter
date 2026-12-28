@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המרות, מההתחלה</title>
+<meta name="claude:search" content="תרגול המרת יחידות מסה ונפח בעברית לכיתה ז׳: שישה שלבים קצרים שמסבירים למה כופלים או מחלקים ב־1,000, עם סרגל כפול, נקודה עשרונית קופצת, השוואה וחיבור של ק״ג, גרם, מ״ג, טונה, ליטר ומ״ל. Unit conversion lesson and practice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#16204a;--blue:#1d43c6;--deep:#0d2470;--sun:#ffd23f;--line:#c9d2ee;--red:#c0263c;--green:#187a49;--lamp:#ffd23f;--turq:#1c62c4}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;min-height:100%}
+body{background:var(--blue);color:#fff;font:500 17.5px/1.65 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Rubik,sans-serif;font-weight:600;line-height:1.2;margin:0}
+button{font-family:inherit;cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.card1 button:focus-visible,.card1 input:focus-visible{outline-color:var(--blue)}
+#app{max-width:900px;margin:0 auto;padding:10px 14px 60px}
+#top{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.ttl{font:600 21px Fredoka;background:none;border:0;color:var(--sun);flex:1;text-align:start;min-height:44px;white-space:nowrap;padding:0}
+.ib{background:var(--deep);border:0;border-radius:11px;min-height:44px;padding:8px 14px;font-size:16px}
+.btn{background:var(--sun);color:#2c2100;border:0;border-radius:13px;min-height:50px;padding:10px 24px;font:700 18px Rubik}.btn:hover{filter:brightness(1.05)}.btn:disabled{opacity:.4}.btn.sm{min-height:46px;padding:7px 18px;font-size:17px}.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.row:empty{display:none}.row.c{justify-content:center}.c{text-align:center}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;margin:8px 0 24px}.hero h1{font-size:clamp(34px,6.4vw,54px)}.hero p{font-size:19px;margin:12px 0 18px}.hero svg{width:100%;height:auto;font-family:Rubik}
+.path{display:grid;grid-template-columns:1fr 1fr;gap:10px}.path button{display:flex;align-items:center;gap:13px;text-align:start;background:#fff;color:var(--ink);border:0;border-radius:16px;padding:13px 16px;flex-wrap:wrap;font-size:16px}.path i{font:600 21px Fredoka;width:42px;height:42px;border-radius:50%;background:#dbe4ff;display:flex;align-items:center;justify-content:center;flex:none}.path span{flex:1;line-height:1.4}.path b{display:block;font:600 20px Fredoka}.path em{font-style:normal;font-size:14px;flex:1 0 100%;color:var(--green);padding-inline-start:55px;margin-top:-6px}.path .done i{background:var(--green);color:#fff}.path .now{background:var(--sun)}.path .now i{background:var(--ink);color:#fff}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap}.sh h2{font-size:27px;flex:1}.dt{display:flex;gap:6px}.dt i{width:13px;height:13px;border-radius:50%;background:#ffffff40}.dt .on{background:var(--sun)}.dt .cur{box-shadow:0 0 0 3px var(--sun);background:#fff}
+.card1{background:#fff;color:var(--ink);border-radius:20px;padding:22px 24px 26px}.card1 h3{font-size:25px;margin-bottom:6px}.card1 p{margin:9px 0}
+.big1{font-size:21px}.big2{font-size:clamp(24px,5vw,33px);font-weight:700;text-align:center;line-height:1.5}.v{white-space:nowrap;font-weight:700}.ml{white-space:nowrap;font-weight:700}
+.tin{font:700 21px Rubik;padding:8px 10px;border-radius:11px;border:2px solid #8b98c9;color:var(--ink);background:#fff;min-height:48px}.num{width:150px;text-align:center;direction:ltr}
+.good{border-color:var(--green)!important;background:#def3e5!important;color:#0f5130!important;opacity:1!important}.bad{border-color:var(--red)!important;background:#fde6e9!important}
+.cvr{border-top:1px solid var(--line);padding:9px 0}.cvr:first-child{border:0}.cvl{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:20px}.cvh{font-size:17px;margin-top:5px}.cvh:empty{display:none}.cvh.no{background:#fff1cc;border-radius:11px;padding:9px 13px}
+.chs{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.chs button{border:2px solid #8b98c9;background:#fff;color:var(--ink);border-radius:13px;min-height:52px;padding:8px 18px;font:700 18px Rubik}.chs button:disabled{opacity:.55}.chs .on{background:var(--ink);color:#fff;border-color:var(--ink);opacity:1!important}.chs small{font-size:15px}.un{display:block;font-weight:500}
+.blks{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px 0;min-height:100px}.kg{width:98px;height:98px;border-radius:9px;background:#1c62c4;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}.kg.cut{background:none;display:grid;align-items:stretch;grid-auto-rows:1fr;grid-template-columns:repeat(5,1fr);gap:4px}.kg i{background:#e8722a;border-radius:4px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two2 div{border:3px solid;border-radius:14px;padding:12px 15px}.two2 div>b:first-child{display:block;font:600 20px Fredoka}
+.rl{display:block;width:100%;height:auto;font-family:Rubik;margin-top:8px}#rg{display:block;width:94%;margin:0 auto;height:44px;accent-color:#e0203c;cursor:grab}
+.hop{background:#eaf0ff;border-radius:16px;padding:22px 10px 16px;margin-top:12px;overflow-x:auto}.hc{position:relative;display:flex;width:max-content;margin:0 auto}.hc span{width:46px;text-align:center;font:700 44px/60px Rubik}.hc .dim{opacity:.28}.hc u{position:absolute;top:36px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#e0203c}
+.rcp{background:#eaf0ff;border-radius:14px;padding:12px 42px 12px 16px;margin:12px 0;font-size:18px}.rcp li{margin:3px 0}
+.brs{margin:12px 0}.brs>div{display:grid;grid-template-columns:130px 1fr 100px;gap:10px;align-items:center;margin:6px 0}.brs div div{background:#eaf0ff;border-radius:7px;height:26px}.brs i{display:block;height:100%;border-radius:7px}.brs em{font-style:normal}
+.tk{position:relative;height:40px;background:#eaf0ff;border-radius:11px;overflow:hidden}.tk i{display:block;height:100%;transition:width .3s}.tk u{position:absolute;top:0;bottom:0;inset-inline-start:80%;width:4px;background:var(--ink)}
+.lad{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:8px 0}.lad b{color:#fff;border-radius:11px;padding:8px 14px}.lad span{font-size:14px;font-weight:700;line-height:1.4;text-align:center}
+#ov{position:fixed;inset:0;background:#0a1a55ee;z-index:50;display:none;overflow:auto;padding:14px}#ov.on{display:block}.ovc{max-width:700px;margin:0 auto}.sh2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+@media(max-width:640px){.hero,.path,.two2{grid-template-columns:1fr}.ttl{flex:1 0 100%;text-align:center}#top{justify-content:center}.card1{padding:18px 15px 22px}.num{width:120px}.brs>div{grid-template-columns:1fr auto}.brs div div{grid-column:1/-1;grid-row:2}.hc{zoom:.72}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--lamp);color:#3a2a00;padding:9px 18px;border-radius:12px;font-weight:700;z-index:60;display:none}
+#calc{position:fixed;bottom:14px;left:14px;z-index:70;width:252px;background:#2d2730;border-radius:16px;padding:12px;box-shadow:0 10px 30px #0008;direction:ltr}
+#calc .sc{background:#c9dcc0;color:#14220f;border-radius:8px;padding:4px 10px;text-align:right;font:700 27px/1.35 Rubik;height:66px;overflow:hidden;white-space:nowrap}
+#calc .sc small{display:block;font:500 14px/1.3 Rubik;height:18px}
+#calc .ks{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+#calc button{border:0;border-radius:9px;min-height:44px;font:700 20px Rubik;background:#f3ece2;color:#2b1820}
+#calc .op{background:var(--lamp)}#calc .eq{background:var(--red);color:#fff}
+#calc .bar{display:flex;gap:7px;margin-top:8px}#calc .bar button{flex:1;font-size:15px;background:#5a4d5c;color:#fff;direction:rtl}
+#parent{position:fixed;inset:0;background:#0b0b12;color:#eee;overflow:auto;display:none;z-index:100;font:500 15px/1.5 Rubik}
+#parent.on{display:block}#parent .pw{max-width:980px;margin:0 auto;padding:22px 18px 60px}
+#parent h1{font:700 26px Rubik;margin:0}#parent h2{font:700 18px Rubik;margin:28px 0 10px;color:#ffd400}
+.ptop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.ptop .sp{flex:1}
+.chip{display:inline-block;border:1px solid #555;border-radius:999px;padding:3px 12px;font-size:13px;color:#ccc}.chip.ok{border-color:#3a6;color:#7e7}
+.pbtn{background:#1c1c28;color:#fff;border:1px solid #444;border-radius:8px;padding:7px 14px;font:700 14px Rubik}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.card{background:#151520;border:1px solid #2a2a3a;border-radius:10px;padding:12px 14px}.card b{display:block;font:700 26px Rubik}.card span{color:#aaa;font-size:13px}
+table.pt{width:100%;border-collapse:collapse;font-size:14px}table.pt th{text-align:start;color:#999;border-bottom:1px solid #333;padding:6px 8px}table.pt td{border-bottom:1px solid #222;padding:7px 8px}
+.pbar{height:12px;background:#262636;border-radius:6px;overflow:hidden;position:relative}.pbar i{position:absolute;right:0;top:0;bottom:0}
+.rec{background:#1a1a10;border:1px solid #554;border-radius:10px;padding:12px 14px;margin-top:12px}.muted{color:#888}
+.mist td:nth-child(4){color:#f88}.mist td:nth-child(5){color:#8f8}
+.pview{margin-top:18px;display:flex;align-items:center;gap:10px;background:#151520;border-radius:10px;padding:10px 14px}.pview select{background:#000;color:#ff0;border:1px solid #555;border-radius:6px;font:700 15px Rubik;padding:4px 8px}
+.pic{display:block;width:100%;height:auto;margin:12px auto 0;font-family:Rubik,sans-serif;fill:#2b1820}
+</style>
+</head>
+<body>
+<div id="app"><div id="top"></div><main id="view"></main></div>
+<div id="ov"></div><div id="calc" hidden></div><div id="toast" role="status"></div>
+<div id="parent"><div class="pw" id="pw"></div></div>
+<script>
+const fmt=n=>{const [i,d]=String(+(+n).toPrecision(12)).split('.');return i.replace(/\B(?=(\d{3})+$)/g,',')+(d?'.'+d:'')};
+const UN={'מ״ג':['m',.001,'מיליגרם'],'גר׳':['m',1,'גרם'],'ק״ג':['m',1e3,'קילוגרם'],'טונה':['m',1e6,'טונה'],'סמ״ק':['v',1,'סנטימטר מעוקב'],'מ״ל':['v',1,'מיליליטר'],'ליטר':['v',1e3,'ליטר'],'מ״ק':['v',1e6,'מטר מעוקב']};
+function convHow(v,f,t){const r=+(UN[f][1]/UN[t][1]).toPrecision(9),a=+(v*r).toPrecision(12);
+  if(r===1)return{a,op:'=',e:`1 ${f} שווה בדיוק ל־1 ${t}, ולכן המספר לא משתנה.`};
+  const up=r>1,k=up?r:Math.round(1/r),two=k===1e6?` (פעמיים 1,000)`:'';
+  return{a,op:up?'×':'÷',k,e:`${f} היא יחידה ${up?'גדולה':'קטנה'} מ${t}, אז ${up?'כופלים':'מחלקים'} ב־${fmt(k)}${two}. במחשבון: ${fmt(v)} ${up?'×':'÷'} ${fmt(k)} = ${fmt(a)}`}}
+
+const CASES=[{k:'why',name:'למה המספר משתנה',sub:'אותה כמות, חתיכות קטנות יותר'},
+{k:'line',name:'סרגל עם שני שמות',sub:'איפה נמצא 0.75 ק״ג?'},
+{k:'dot',name:'הנקודה קופצת',sub:'איך ממירים כל מספר'},
+{k:'cmp',name:'משווים',sub:'מה כבד יותר כשהיחידות שונות'},
+{k:'add',name:'מחברים',sub:'ק״ג ועוד גרם, ליטר ועוד מ״ל'},
+{k:'solo',name:'לבד',sub:'כל הסוגים, בלי עזרה'}];
+
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CK={};CASES.forEach(c=>CK[c.k]=c);
+const MAIN=CASES.filter(c=>!c.final);
+
+/* ================= storage ================= */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const save=Object.assign({name:'',cases:{},nb:{},sound:true,introSeen:false,solved:false},LS.get('hamarot_core',{}));
+function persist(){LS.set('hamarot_core',save)}
+const log=LS.get('hamarot_log',{sessions:{}});if(!log.sessions)log.sessions={};
+function newSession(){return{id:'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),game:'science',player:save.name||'',start:Date.now(),last:Date.now(),answers:[],battles:[],ver:1}}
+let session=newSession();
+function touchSession(){session.player=save.name;session.last=Date.now();log.sessions[session.id]=session;LS.set('hamarot_log',log);syncSoon()}
+function recAnswer(a){if(session.answers.length>=700)session=newSession();session.answers.push(a);touchSession()}
+function recBattle(b){session.battles.push(b);touchSession()}
+
+/* ================= cloud (Firebase on the web, artifact db inside Claude) ================= */
+const FIREBASE_CONFIG={apiKey:"AIzaSyDK2xEKqsi3PGfTWXQjVzlT_krxb5i8M3M",authDomain:"zavitale.firebaseapp.com",projectId:"zavitale",storageBucket:"zavitale.firebasestorage.app",messagingSenderId:"845240579650",appId:"1:845240579650:web:5b7862e14c1db9af649fdb"};
+let db=null,backend='none',fbAuth=null;const cloud={writable:true,inflight:false,dirty:false,timer:null};
+function loadScript(src){return new Promise((res,rej)=>{const el=document.createElement('script');el.src=src;el.onload=res;el.onerror=rej;document.head.appendChild(el)})}
+async function initFirebase(){const B='https://www.gstatic.com/firebasejs/10.12.2/';
+  await loadScript(B+'firebase-app-compat.js');await loadScript(B+'firebase-auth-compat.js');await loadScript(B+'firebase-firestore-compat.js');
+  firebase.initializeApp(FIREBASE_CONFIG);fbAuth=firebase.auth();await new Promise(r=>{const u=fbAuth.onAuthStateChanged(()=>{u();r()})});
+  if(!fbAuth.currentUser)await fbAuth.signInAnonymously();return firebase.firestore()}
+(async()=>{try{const inClaude=!!(window.claude&&typeof window.claude.use==='function');
+  if(!inClaude&&location.protocol.startsWith('http')){db=await initFirebase();backend='firebase'}else if(inClaude){db=await window.claude.use('db');backend=db?'claude':'none'}}catch(e){db=null;backend='none'}
+  if(db&&session.answers.length)syncSoon();if(location.hash==='#parents')openParent()})();
+function syncSoon(){if(!db||!cloud.writable)return;clearTimeout(cloud.timer);cloud.timer=setTimeout(syncNow,1500)}
+async function syncNow(){if(!db||!cloud.writable||!session.answers.length)return;if(cloud.inflight){cloud.dirty=true;return}cloud.inflight=true;
+  try{if(backend==='firebase'){if(!fbAuth.currentUser)await fbAuth.signInAnonymously();session.uid=fbAuth.currentUser.uid}
+    await db.collection('sessions').doc(session.id).set(JSON.parse(JSON.stringify(session)))}
+  catch(e){const c=e&&e.code;if(c==='unavailable'||c==='resource_exhausted'||c==='resource-exhausted'||c==='deadline-exceeded')setTimeout(syncSoon,3000+Math.random()*3000);else cloud.writable=false}
+  finally{cloud.inflight=false;if(cloud.dirty){cloud.dirty=false;syncSoon()}}}
+addEventListener('pagehide',()=>{if(db&&cloud.writable)syncNow()});
+
+
+/* ================= audio ================= */
+let AC=null,master=null,noiseBuf=null,wantSong=null,songT=null,songName=null,songGain=null;
+function audioInit(){if(AC){if(AC.state==='suspended')AC.resume();return}
+  try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=save.sound?1:0;master.connect(AC.destination);
+    noiseBuf=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    }catch(e){AC=null}}
+addEventListener('pointerdown',audioInit,true);addEventListener('keydown',audioInit,true);
+const now=()=>AC?AC.currentTime:0;
+function tone(f,t,dur,type,vol,dest,slide){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);
+  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(dest||master);o.start(t);o.stop(t+dur+0.05)}
+function noise(t,dur,vol,hp,lp,dest){if(!AC)return;const s=AC.createBufferSource();s.buffer=noiseBuf;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=hp||800;const f2=AC.createBiquadFilter();f2.type='lowpass';f2.frequency.value=lp||12000;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);s.connect(f);f.connect(f2);f2.connect(g);g.connect(dest||master);s.start(t);s.stop(t+dur+.05)}
+const NOTE={C:0,'C#':1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,G:7,'G#':8,A:9,Bb:10,B:11};
+const fq=n=>{const m=n.match(/^([A-G][#b]?)(\d)$/);return 440*Math.pow(2,(12*(+m[2]+1)+NOTE[m[1]]-69)/12)};
+const SFX={
+  page(){const t=now();tone(587,t,0.16,'sine',0.06);tone(880,t+0.045,0.2,'sine',0.045)},
+  ok(){const t=now();[659,880,1319].forEach((f,i)=>tone(f,t+i*0.07,0.5,'triangle',0.12))},
+  bad(){const t=now();tone(110,t,0.4,'sine',0.4,null,60);noise(t+0.05,0.5,0.08,300,1500)},
+  candle(){const t=now();noise(t,0.6,0.15,2000,8000)},
+  stamp(){const t=now();tone(90,t,0.25,'sine',0.6,null,40);noise(t,0.12,0.3,200,3000);[523,659,784,1047].forEach((f,i)=>tone(f,t+0.3+i*0.1,0.6,'triangle',0.1))},
+  click(){tone(784,now(),0.12,'sine',0.05)},
+  gavel(){const t=now();[0,0.25].forEach(d=>{tone(140,t+d,0.18,'sine',0.6,null,60);noise(t+d,0.08,0.3,300,4000)})}
+};
+
+const NUMR='\\d+(?:,\\d{3})*(?:\\.\\d+)?',mathRe=new RegExp(`${NUMR}(?:\\s*[×÷+−=]\\s*${NUMR})+`,'g');
+const fx=s=>esc(s).replace(mathRe,m=>`<bdi dir="ltr" style="white-space:nowrap">${m}</bdi>`);
+
+/* ================= מחשבון ================= */
+const K={d:'0',a:null,op:null,fresh:true,line:''};
+const kf=s=>{const [i,d]=s.split('.');return s==='שגיאה'?s:i.replace(/\B(?=(\d{3})+$)/g,',')+(s.includes('.')?'.'+(d||''):'')};
+function kCalc(a,b,o){const r=o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:b===0?NaN:a/b;return isFinite(r)?String(+r.toPrecision(11)):'שגיאה'}
+const plain=s=>/e/.test(s)?(+s).toFixed(12).replace(/\.?0+$/,''):s;
+function kPress(c){if(K.d==='שגיאה'&&c!=='C'){K.d='0';K.a=null;K.op=null;K.fresh=true}
+  if(/\d/.test(c)){if(K.fresh){K.d=c;K.fresh=false}else if(K.d.replace(/\D/g,'').length<11)K.d=K.d==='0'?c:K.d+c}
+  else if(c==='.'){if(K.fresh){K.d='0.';K.fresh=false}else if(!K.d.includes('.'))K.d+='.'}
+  else if(c==='C'){K.d='0';K.a=null;K.op=null;K.fresh=true;K.line=''}
+  else if(c==='⌫'){if(!K.fresh){K.d=K.d.length>1?K.d.slice(0,-1):'0'}}
+  else if(c==='='){if(K.op!=null){const b=K.d;K.line=`${kf(plain(K.a))} ${K.op} ${kf(b)} =`;K.d=plain(kCalc(+K.a,+b,K.op));K.a=null;K.op=null;K.fresh=true}}
+  else{if(K.op!=null&&!K.fresh)K.d=plain(kCalc(+K.a,+K.d,K.op));if(K.d==='שגיאה'){kDraw();return}K.a=K.d;K.op=c;K.fresh=true;K.line=`${kf(K.a)} ${c}`}
+  SFX.click();kDraw()}
+function kDraw(){const s=$('#ksc');if(s){s.innerHTML='<small></small><span></span>';s.firstChild.textContent=K.line;s.lastChild.textContent=kf(K.d)}}
+function toggleCalc(on){const c=$('#calc');c.hidden=on==null?!c.hidden:!on;if(c.hidden)return;
+  c.innerHTML=`<div class="sc" id="ksc" aria-live="polite"></div><div class="ks">${[...'C⌫÷×789−456+123=0.'].map(x=>x==='='?'<button class="eq" data-c="=" style="grid-row:span 2">=</button>':x==='0'?'<button data-c="0" style="grid-column:span 2">0</button>':`<button class="${/[÷×−+]/.test(x)?'op':''}" data-c="${x}" ${x==='⌫'?'aria-label="מחיקת ספרה"':''}>${x}</button>`).join('')}</div><div class="bar"><button id="kIn">להכניס לתשובה</button><button id="kX">סגירה</button></div>`;
+  c.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>kPress(b.dataset.c));$('#kX').onclick=()=>toggleCalc(false);
+  $('#kIn').onclick=()=>{const t=(lastNum&&lastNum.isConnected&&!lastNum.disabled?lastNum:$('#view .num:not(:disabled)'));if(!t||t.disabled||K.d==='שגיאה'){toast('אין עכשיו תיבת מספר פתוחה');return}t.value=kf(K.d);t.focus({preventScroll:true})};kDraw()}
+/* קריאת מספר: 4,500 וגם 4500. פסיק במקום נקודה עשרונית מקבל הסבר ולא נחשב לטעות */
+function readNum(s){s=String(s).replace(/[^\d.,]/g,'').replace(/^\./,'0.').replace(/[.,]$/,'');if(!/\d/.test(s)){toast('צריך להקליד מספר');return null}
+  if(s.includes(',')&&!/^[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(s)){toast('מספר עשרוני כותבים עם נקודה, למשל 0.5');return null}
+  s=s.replace(/,/g,'');if((s.match(/\./g)||[]).length>1){toast('יש יותר מנקודה אחת');return null}return +s}
+const same=(a,b)=>Math.abs(a-b)<=Math.abs(b)*1e-7;
+function whyWrong(it,v){if(it.conv){const h=convHow(...it.conv);if(h.k){const wrong=h.op==='×'?it.conv[0]/h.k:it.conv[0]*h.k;if(same(v,wrong))return h.op==='×'?'חילקת במקום לכפול. ':'כפלת במקום לחלק. '}}
+  if(it.a)for(const f of[10,100,1000,1e6])if(same(v,it.a*f)||same(v*f,it.a))return'הספרות נכונות, אבל הנקודה או מספר האפסים לא. ';return''}
+
+let lastNum=null;addEventListener('focusin',e=>{if(e.target.classList.contains('num'))lastNum=e.target});
+
+/* ================= עזרים ================= */
+const S=Object.assign({name:'',sound:true,st:{}},LS.get('hamarot_save',{}));
+const persistS=()=>LS.set('hamarot_save',S);
+const view=$('#view');
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2600)}
+const UC={'טונה':'#7a3fa0','ק״ג':'#1c62c4','גר׳':'#c44f0c','מ״ג':'#187a49','ליטר':'#087a84','מ״ל':'#c02c6b','סמ״ק':'#c02c6b'};
+const V=(v,u)=>`<b class="v" style="color:${UC[u]}">${typeof v==='number'?fmt(v):v} ${u}</b>`;
+const ml=s=>`<bdi dir="ltr" class="ml">${s}</bdi>`;
+const val=(v,u)=>v*UN[u][1];            // ערך ביחידה הקטנה: גר׳ או מ״ל
+const isM=u=>UN[u][0]==='m';
+/* הסבר מלא של המרה, צעד אחר צעד. טונה לגרם עוברת דרך ק״ג */
+const LAD={m:['טונה','ק״ג','גר׳','מ״ג'],v:['ליטר','מ״ל']};
+function steps(v,f,t){const F=f==='סמ״ק'?'מ״ל':f,T=t==='סמ״ק'?'מ״ל':t,L=LAD[UN[f][0]],a=L.indexOf(F),b=L.indexOf(T);if(a===b)return[`${V(v,f)} = ${V(v,t)}. סמ״ק ומ״ל הם אותו דבר.`];
+  const out=[],d=b>a?1:-1;let x=v,i=a;while(i!==b){const y=+(d>0?x*1000:x/1000).toPrecision(12),n=L[i+d]===T?t:L[i+d];out.push(`${V(x,i===a?f:L[i])} <b>${d>0?'×':'÷'} 1,000</b> = ${V(y,n)}`);x=y;i+=d}return out}
+const conv=(v,f,t)=>+(val(v,f)/UN[t][1]).toPrecision(12);
+const bigger=(f,t)=>UN[f][1]>UN[t][1];
+let T0=0;const rec=(k,q,given,right,ok)=>recAnswer({t:Date.now(),k,q:`המרות, ${CK[k].name}: ${q}`,a:given,c:right,ok,ms:Date.now()-T0});
+let score=null;const tick=ok=>{if(score){score.n++;if(ok)score.c++}};
+const btn=(t,c)=>`<button class="btn ${c||''}" id="nx">${t}</button>`;
+const next=t=>new Promise(r=>{let h=$('#nxt');h.innerHTML=btn(t||'הלאה');const b=$('#nx');b.onclick=()=>{SFX.page();r()};b.focus({preventScroll:true});b.scrollIntoView({block:'nearest',behavior:'smooth'})});
+function stage(html){$('#sg').innerHTML=html+'<div id="nxt" class="row"></div>';window.scrollTo({top:0});T0=Date.now()}
+function dots(i,n){$('#dt').innerHTML=Array.from({length:n},(_,j)=>`<i class="${j<i?'on':j===i?'cur':''}"></i>`).join('')}
+/* שורת המרה: נשארת פתוחה עד שהתשובה נכונה. טעות ראשונה: רמז. שנייה: הדרך המלאה */
+function cvRow(host,v,f,t,k,o={}){return new Promise(res=>{const a=conv(v,f,t),el=document.createElement('div');el.className='cvr';host.append(el);let n=0;
+  el.innerHTML=`<div class="cvl">${V(v,f)} <span>=</span> <input class="tin num" inputmode="decimal" autocomplete="off" aria-label="${fmt(v)} ${f} ב${t}" placeholder="?"> <b class="v" style="color:${UC[t]}">${t}</b><button class="btn sm">בדיקה</button></div><div class="cvh" aria-live="polite"></div>`;
+  const inp=el.querySelector('input'),h=el.querySelector('.cvh'),b=el.querySelector('button');
+  if(o.given){inp.value=fmt(a);inp.disabled=true;inp.classList.add('good');b.remove();h.innerHTML=steps(v,f,t).join('<br>');res(true);return}
+  const go=()=>{const x=readNum(inp.value);if(x==null)return;const ok=same(x,a);rec(k,`${fmt(v)} ${f} = ? ${t}`,`${fmt(x)} ${t}`,`${fmt(a)} ${t}`,ok);if(!n)tick(ok);
+    if(ok){SFX.ok();inp.value=fmt(a);inp.disabled=true;inp.classList.remove('bad');inp.classList.add('good');b.remove();h.className='cvh';h.innerHTML=n||o.show?steps(v,f,t).join('<br>'):'';res(!n);if(innerWidth>700){const m=$('#sg .num:not(:disabled)');if(m)m.focus({preventScroll:true})}return}
+    n++;SFX.click();inp.classList.add('bad');h.className='cvh no';
+    h.innerHTML=n===1?`${same(x,v)?'המספר נשאר אותו דבר, אבל היחידה השתנתה. ':esc(whyWrong({conv:[v,f,t],a},x))}${t} היא יחידה <b>${bigger(f,t)?'קטנה':'גדולה'}</b> יותר, אז צריך ממנה <b>${bigger(f,t)?'יותר':'פחות'}</b>. המספר צריך <b>${bigger(f,t)?'לגדול':'לקטון'}</b>.`:`ככה עושים את זה:<br>${steps(v,f,t).join('<br>')}<br>עכשיו כתבו את התוצאה.`;inp.select()};
+  b.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};if(o.focus&&innerWidth>700)inp.focus({preventScroll:true})})}
+/* תיבת תוצאה רגילה */
+function numAsk(host,label,a,u,k,q,hints){return new Promise(res=>{const el=document.createElement('div');el.className='cvr';host.append(el);let n=0;el.innerHTML=`<div class="cvl"><span>${label}</span> <input class="tin num" inputmode="decimal" autocomplete="off" aria-label="תשובה" placeholder="?"> <b class="v" style="color:${UC[u]}">${u}</b><button class="btn sm">בדיקה</button></div><div class="cvh" aria-live="polite"></div>`;
+  const inp=el.querySelector('input'),h=el.querySelector('.cvh'),b=el.querySelector('button');if(innerWidth>700)inp.focus({preventScroll:true});
+  const go=()=>{const x=readNum(inp.value);if(x==null)return;const ok=same(x,a);rec(k,q,`${fmt(x)} ${u}`,`${fmt(a)} ${u}`,ok);if(!n)tick(ok);if(ok){SFX.ok();inp.disabled=true;inp.classList.remove('bad');inp.classList.add('good');b.remove();h.innerHTML='';res(!n);return}
+    SFX.click();inp.classList.add('bad');h.className='cvh no';const s=hints(x,n);h.innerHTML=s;n++;inp.select()};b.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}})}
+const RECIPE=`<ol class="rcp"><li>בוחרים <b>יחידה אחת</b> לכולם. הכי נוח: הקטנה.</li><li><b>ממירים</b> הכול אליה.</li><li><b>רק עכשיו</b> משווים או מחברים.</li></ol>`;
+
+/* ================= מסך הבית ================= */
+function top1(){$('#top').innerHTML=`<button class="ttl" id="tH">המרות, מההתחלה</button><button class="ib" id="tK">כרטיס כיס</button><button class="ib" id="tC">מחשבון</button><button class="ib" id="tS" aria-label="צליל">${S.sound?'🔊':'🔇'}</button>`;
+  $('#tH').onclick=home;$('#tC').onclick=()=>toggleCalc();$('#tK').onclick=card;$('#tS').onclick=()=>{S.sound=save.sound=!S.sound;persistS();if(master)master.gain.value=S.sound?1:0;top1()}}
+function home(){toggleCalc(false);score=null;top1();const nx=CASES.find(c=>!S.st[c.k])||null;
+  view.innerHTML=`<div class="hero"><div><h1>1 ק״ג או 1,000 גר׳?</h1><p>זה אותו דבר בדיוק. מי שמבין למה, כבר לא צריך לזכור מתי כופלים ומתי מחלקים.</p><button class="btn" id="go">${nx?(Object.keys(S.st).length?`להמשיך: ${nx.name}`:'להתחיל'):'עוד סיבוב תרגול'}</button></div>${heroSvg()}</div>
+  <div class="path">${CASES.map((c,i)=>{const d=S.st[c.k];return`<button data-k="${c.k}" class="${d?'done':c===nx?'now':''}"><i>${d?'✓':i+1}</i><span><b>${c.name}</b>${c.sub}</span>${d?`<em>${d.n?`${d.c} מתוך ${d.n} בניסיון ראשון`:'הושלם'}</em>`:''}</button>`}).join('')}</div>`;
+  $('#go').onclick=()=>open1((nx||CASES[5]).k);$$('.path button').forEach(b=>b.onclick=()=>open1(b.dataset.k))}
+function heroSvg(){return`<svg viewBox="0 0 420 250" role="img" aria-label="קוביה של קילוגרם אחד מתפרקת לעשר חתיכות של 100 גרם, והמאזניים מאוזנים"><path d="M203 40h14v176h-14z" fill="#0d2470"/><path d="M140 232q70-30 140 0z" fill="#0d2470"/><path d="M80 52h260" stroke="#ffd23f" stroke-width="11" stroke-linecap="round"/><circle cx="210" cy="52" r="12" fill="#0d2470"/><path d="M80 52L28 160M80 52l52 108M340 52l-52 108M340 52l52 108" stroke="#cfdcff" stroke-width="2.5"/><path d="M20 160h120q-10 24-60 24t-60-24zM280 160h120q-10 24-60 24t-60-24z" fill="#ffd23f"/><rect x="42" y="84" width="76" height="76" rx="6" fill="#1c62c4" stroke="#fff" stroke-width="3"/><text x="80" y="130" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" direction="rtl">1 ק״ג</text>${Array.from({length:10},(_,i)=>`<rect x="${302+(i%5)*15.4}" y="${84+Math.floor(i/5)*39}" width="13.4" height="37" rx="3" fill="#ff8a3d" stroke="#fff" stroke-width="1.5"/>`).join('')}<text x="340" y="212" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" direction="rtl">1,000 גר׳</text></svg>`}
+function askName(k){const o=LS.get('briha_save',{}),o2=LS.get('keter_save',{});view.innerHTML=`<div class="card1"><h2>מי מתרגל?</h2><input class="tin" id="nm" maxlength="14" aria-label="שם" autocomplete="off" placeholder="השם שלך" style="width:260px"><div class="row"><button class="btn" id="ok">קדימה</button></div></div>`;const n=$('#nm');n.value=o.name||o2.name||'';n.focus();const go=()=>{const v=n.value.trim();if(!v){toast('צריך לכתוב שם');return}S.name=save.name=v;persistS();open1(k)};$('#ok').onclick=go;n.onkeydown=e=>{if(e.key==='Enter')go()}}
+async function open1(k){if(!S.name)return askName(k);SFX.page();const c=CK[k];score={n:0,c:0};const mine=score;view.innerHTML=`<div class="sh"><h2>${c.name}</h2><div id="dt" class="dt"></div></div><div class="card1" id="sg"></div>`;
+  await ST[k]();if(score!==mine)return;const old=S.st[k];if(!old||!old.n||mine.c/mine.n>=old.c/old.n)S.st[k]={n:mine.n,c:mine.c,at:Date.now()};persistS();toggleCalc(false);SFX.stamp();recBattle({t:Date.now(),k:'h_'+k,res:'win',c:mine.c,w:mine.n-mine.c});
+  const i=CASES.indexOf(c),nx=CASES[i+1];$('#dt').innerHTML='';stage(`<h3>${DONE[k][0]}</h3><p class="big1">${DONE[k][1]}</p>${mine.n?`<p>${mine.c} מתוך ${mine.n} היו נכונות כבר בניסיון הראשון.${mine.c<mine.n?' את השאר תיקנת, וזה החלק שבו לומדים.':''}</p>`:''}`);$('#nxt').innerHTML=`${nx?`<button class="btn" id="n1">לשלב הבא: ${nx.name}</button>`:''}<button class="btn line" id="n2">${nx?'עוד סיבוב כאן':'עוד סיבוב, מספרים חדשים'}</button><button class="btn line" id="n3">לכל השלבים</button>`;if(nx)$('#n1').onclick=()=>open1(nx.k);$('#n2').onclick=()=>open1(k);$('#n3').onclick=home}
+const DONE={why:['זה הרעיון כולו',`יחידה קטנה יותר? צריך <b>יותר</b> ממנה, אז כופלים. יחידה גדולה יותר? צריך <b>פחות</b>, אז מחלקים.`],
+ line:['עכשיו רואים את זה',`הכמות היא נקודה אחת על הסרגל. ${V(.75,'ק״ג')} ו־${V(750,'גר׳')} הם שני שמות לאותה נקודה.`],
+ dot:['שלוש קפיצות, וזהו','כפול 1,000: הנקודה קופצת 3 מקומות ימינה. חלקי 1,000: 3 מקומות שמאלה. המחשבון עושה בדיוק את זה.'],
+ cmp:['לא נופלים במלכודת','מספר גדול לא אומר כמות גדולה. קודם מעבירים לאותה יחידה, ואז משווים.'],
+ add:['ככה מחברים','ק״ג עם ק״ג, גרם עם גרם. אם היחידות שונות, קודם ממירים.'],
+ solo:['סיימת את כל השלבים','להשוות, לחבר, לבדוק כמה חסר ולהגיע בדיוק ליעד. הכול ביחידות שונות, והכול לבד.']};
+function card(){SFX.page();$('#ov').innerHTML=`<div class="card1 ovc"><div class="sh2"><h2>כרטיס כיס</h2><button class="btn line sm" id="cl">סגירה</button></div><h3>מסה</h3>${ladS(['טונה','ק״ג','גר׳','מ״ג'])}<h3>נפח</h3>${ladS(['ליטר','מ״ל'])}<p>1 סמ״ק = 1 מ״ל. שני שמות, אותו גודל.</p><h3>כשיש יחידות שונות</h3>${RECIPE}<h3>בדיקה מהירה</h3><p>עברת ליחידה קטנה? המספר חייב לגדול. אם הוא קטן, כפלת במקום לחלק או להפך.</p></div>`;$('#ov').classList.add('on');$('#cl').onclick=()=>$('#ov').classList.remove('on')}
+const ladS=u=>`<div class="lad">${u.map((x,i)=>`${i?'<span>× 1,000 ←<br>→ ÷ 1,000</span>':''}<b style="background:${UC[x]}">${x}</b>`).join('')}</div>`;
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#parent').classList.contains('on'))closeParent();else $('#ov').classList.remove('on')}});
+
+/* ================= בחירה מהירה ================= */
+function choose(host,opts,good,k,q,why){return new Promise(res=>{const el=document.createElement('div');el.className='chs';host.append(el);el.innerHTML=opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')+'<div class="cvh" aria-live="polite" style="flex:1 0 100%"></div>';let n=0;const h=el.querySelector('.cvh'),tx=i=>el.children[i].textContent;
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===good;rec(k,q,tx(i),tx(good),ok);if(!n)tick(ok);n++;if(!ok){SFX.click();b.classList.add('bad');b.disabled=true;h.className='cvh no';h.innerHTML=typeof why==='function'?why(i):why;return}SFX.ok();b.classList.add('good');el.querySelectorAll('button').forEach(x=>x.disabled=true);h.className='cvh';h.innerHTML='';res(n===1)})})}
+
+/* ================= השלבים ================= */
+const ST={
+async why(){const N=4;dots(0,N);
+  stage(`<h3>נתחיל מכסף</h3><p class="big1">יש לכם <b>3 שקלים</b>. כמה אגורות זה?</p><div id="a"></div><div id="b"></div>`);
+  await choose($('#a'),['300 אגורות','3 אגורות','0.03 אגורות'],0,'why','3 שקלים באגורות','בכל שקל יש 100 אגורות. אז בשלושה שקלים?');
+  $('#b').innerHTML=`<p>התעשרתם? לא. <b>הסכום לא השתנה</b>, רק המספר.</p><p>אגורה <b>קטנה</b> יותר משקל, ולכן צריך <b>יותר</b> אגורות כדי להגיע לאותו סכום. בגרמים ובקילוגרמים זה עובד אותו דבר, רק שבמקום 100 יש 1,000.</p>`;await next();
+  dots(1,N);stage(`<h3>מפרקים קילוגרם</h3><p>כל קובייה היא ${V(1,'ק״ג')}. לחצו כדי לפרק אותה לחתיכות של ${V(100,'גר׳')}.</p><div id="blk"></div><div class="row c"><button class="btn line sm" id="m">פחות ק״ג</button><button class="btn line sm" id="p">עוד ק״ג</button><button class="btn sm" id="s">לפרק לגרמים</button></div><p class="big1 c" id="cap"></p>`);
+  let n=2,cut=false,seen=false;const draw=()=>{$('#blk').innerHTML=`<div class="blks">${Array.from({length:n},()=>cut?`<div class="kg cut">${'<i></i>'.repeat(10)}</div>`:'<div class="kg">1 ק״ג</div>').join('')}</div>`;$('#cap').innerHTML=cut?`${V(n,'ק״ג')} = ${n*10} חתיכות של ${V(100,'גר׳')} = ${V(n*1000,'גר׳')}`:`${V(n,'ק״ג')}`;$('#s').textContent=cut?'להרכיב בחזרה':'לפרק לגרמים';$('#m').disabled=n<2;$('#p').disabled=n>4};draw();
+  await new Promise(r=>{$('#m').onclick=()=>{n--;SFX.click();draw()};$('#p').onclick=()=>{n++;SFX.click();draw()};$('#s').onclick=()=>{cut=!cut;SFX.click();draw();if(!seen){seen=true;const x=document.createElement('p');x.innerHTML='שום דבר לא נוסף ושום דבר לא נעלם. אותה כמות, רק בחתיכות קטנות יותר. לכן יש <b>יותר</b> מהן.';$('#cap').after(x);next().then(r)}}});
+  dots(2,N);let Q=shuffle([['ק״ג','גר׳'],['גר׳','ק״ג'],['מ״ל','ליטר'],['ליטר','סמ״ק'],['טונה','ק״ג'],['מ״ג','גר׳']]);const tot=Q.length;let ok=0,back=0;
+  while(Q.length){const[f,t]=Q.shift(),up=bigger(f,t);stage(`<h3>המספר יגדל או יקטן?</h3><p>עוד לא מחשבים. רק חושבים אם צריך יותר מהיחידה החדשה או פחות. (${Math.min(ok+1,tot)} מתוך ${tot})</p><p class="big2">מ${V('',f).replace('> ','>')} ל${V('',t).replace('> ','>')}</p><div id="a"></div>`);
+    const g=await choose($('#a'),['המספר יגדל','המספר יקטן'],up?0:1,'why',`מ${f} ל${t}: יגדל או יקטן`,`${t} היא יחידה ${up?'קטנה':'גדולה'} יותר מ${f}. כדי להגיע לאותה כמות צריך ${up?'יותר':'פחות'} ממנה.`);if(g){ok++;await sleep(650)}else{if(back++<3)Q.push([f,t]);else ok++;await next('הבנתי')}}
+  dots(3,N);stage(`<h3>מכאן יודעים מתי כופלים</h3><p>לא צריך לשנן. שואלים שאלה אחת: <b>צריך יותר או פחות?</b></p><div class="two2"><div style="border-color:${UC['גר׳']}"><b>ליחידה קטנה יותר</b>צריך יותר. כופלים ב־1,000.<br>${V(3,'ק״ג')} <b class="v" style="display:inline">× 1,000</b> = ${V(3000,'גר׳')}</div><div style="border-color:${UC['ק״ג']}"><b>ליחידה גדולה יותר</b>צריך פחות. מחלקים ב־1,000.<br>${V(4500,'גר׳')} <b class="v" style="display:inline">÷ 1,000</b> = ${V(4.5,'ק״ג')}</div></div>`);await next('סיימתי')},
+
+async line(){const TS=[[.5,'ק״ג','גר׳','חצי מ־1,000. כמה זה?'],[750,'גר׳','ק״ג','750 זה שלושה רבעים מהדרך בין 0 ל־1 ק״ג.'],[1.25,'ק״ג','גר׳','קילו שלם ועוד רבע קילו: 1,000 ועוד 250.'],[.1,'ק״ג','גר׳','עשירית מ־1,000. קרוב מאוד לאפס.'],[1600,'מ״ל','ליטר','1,000 מ״ל הם ליטר אחד. נשארו עוד 600 מ״ל.'],[.4,'ליטר','מ״ל','ארבע עשיריות של ליטר. כל עשירית היא 100 מ״ל.']];const N=TS.length+1;dots(0,N);
+  const ruler=(A,B,x)=>{let s='';for(let i=0;i<=20;i++){const X=40+i*36,b=i%5===0;s+=`<path d="M${X} ${78-(b?22:12)}V78" stroke="${UC[A]}" stroke-width="${b?3:1.5}"/><path d="M${X} 82v${b?22:12}" stroke="${UC[B]}" stroke-width="${b?3:1.5}"/>`;if(b)s+=`<text x="${X}" y="46" fill="${UC[A]}">${fmt(i/10)}</text><text x="${X}" y="131" fill="${UC[B]}">${fmt(i*100)}</text>`}
+    return`<svg class="rl" direction="ltr" viewBox="0 -6 800 176" aria-hidden="true"><path d="M40 80h720" stroke="#16204a" stroke-width="5"/><g font-size="27" font-weight="700" text-anchor="middle">${s}<text x="400" y="17" fill="${UC[A]}" direction="rtl">${A}</text><text x="400" y="162" fill="${UC[B]}" direction="rtl">${B}</text></g><g id="mk" transform="translate(${40+x*.36} 0)"><path d="M0 52v56" stroke="#e0203c" stroke-width="5"/><circle cy="80" r="13" fill="#e0203c" stroke="#fff" stroke-width="4"/></g></svg><input type="range" id="rg" min="0" max="2000" step="50" value="${x}" dir="ltr" aria-label="מיקום על הסרגל">`};
+  stage(`<h3>סרגל אחד, שני שמות</h3><p>למעלה ק״ג, למטה גרמים. גררו את הסמן וראו איך שני המספרים זזים ביחד.</p>${ruler('ק״ג','גר׳',1000)}<p class="big2" id="rd"></p>`);
+  const live=()=>{const x=+$('#rg').value;$('#mk').setAttribute('transform',`translate(${40+x*.36} 0)`);$('#rd').innerHTML=`${V(x/1000,'ק״ג')} = ${V(x,'גר׳')}`};live();let mv=false;await new Promise(r=>{$('#rg').oninput=()=>{live();if(!mv){mv=true;next('הבנתי, לתרגל').then(r)}}});
+  for(let i=0;i<TS.length;i++){dots(i+1,N);const[v,f,t,h]=TS[i],A=isM(f)?'ק״ג':'ליטר',B=isM(f)?'גר׳':'מ״ל',goal=val(v,f);let n=0;stage(`<h3>איפה נמצא ${V(v,f)}?</h3><p>גררו את הסמן למקום הנכון.</p>${ruler(A,B,goal===1000?0:1000)}<p class="big2" id="rd"></p><div class="row c"><button class="btn sm" id="ck">כאן!</button></div><div class="cvh" id="h" aria-live="polite"></div>`);
+    const sh=all=>{const x=+$('#rg').value;$('#mk').setAttribute('transform',`translate(${40+x*.36} 0)`);$('#rd').innerHTML=all?`${V(x/1000,A)} = ${V(x,B)}`:t===B?`הסמן על ${V(x,B)}`:`הסמן על ${V(x/1000,A)}`};sh();$('#rg').oninput=()=>sh();
+    await new Promise(r=>$('#ck').onclick=()=>{const x=+$('#rg').value,ok=x===goal;rec('line',`איפה ${fmt(v)} ${f}`,t===B?`${fmt(x)} ${B}`:`${fmt(x/1000)} ${A}`,`${fmt(conv(v,f,t))} ${t}`,ok);if(!n)tick(ok);n++;if(ok){SFX.ok();$('#rg').disabled=true;$('#ck').remove();$('#h').innerHTML='';sh(true);next().then(r)}else{SFX.click();$('#h').className='cvh no';$('#h').innerHTML=`${h} ${n>1?`מחפשים את ${V(conv(v,f,t),t)}.`:x<goal?'צריך לזוז ימינה.':'צריך לזוז שמאלה.'}`}})}},
+
+async dot(){const D=[[.75,'ק״ג','גר׳'],[3,'ק״ג','גר׳'],[450,'גר׳','ק״ג'],[1.2,'ליטר','מ״ל'],[900000,'מ״ג','גר׳'],[.0003,'טונה','ק״ג']];const N=9;dots(0,N);
+  stage(`<h3>מה בעצם עושה "כפול 1,000"?</h3><p>הספרות נשארות אותן ספרות. רק <b>הנקודה קופצת 3 מקומות</b>. בחרו מספר ולחצו על "קפיצה".</p><div class="chs" id="pk">${D.map((d,i)=>`<button data-i="${i}">${fmt(d[0])} ${d[1]}</button>`).join('')}</div><div id="hop"></div>`);
+  let fin=false;await new Promise(r=>{const sel=i=>{$$('#pk button').forEach((b,j)=>b.classList.toggle('on',i===j));hopper($('#hop'),...D[i],()=>{if(!fin){fin=true;next('הבנתי, לתרגל').then(r)}})};$$('#pk button').forEach(b=>b.onclick=()=>{SFX.click();sel(+b.dataset.i)});sel(0)});
+  const P=[()=>[pick([.25,.6,.85,.35]),'ק״ג','גר׳'],()=>[R(2,9)*100+50,'גר׳','ק״ג'],()=>[pick([1.4,2.3,1.75,3.6]),'ליטר','מ״ל'],()=>[R(2,9)*100,'סמ״ק','ליטר'],()=>[R(12,95)*10000,'מ״ג','גר׳'],()=>[R(4,48)/10,'טונה','ק״ג'],()=>[R(2,9)/10000,'טונה','גר׳'],()=>[R(11,29)/10000,'טונה','גר׳']];
+  for(let i=0;i<P.length;i++){dots(i+1,N);const[v,f,t]=P[i](),up=bigger(f,t),two=f==='טונה'&&t==='גר׳';stage(`<h3>${two?'טונה לגרם: שני צעדים, דרך ק״ג':'קודם חושבים, אחר כך מחשבים'}</h3><p class="big2">${V(v,f)} = ? ${V('',t).replace('> ','>')}</p><p><b>המספר יגדל או יקטן?</b></p><div id="a"></div><div id="b"></div><div id="hop"></div>`);
+    await choose($('#a'),['יגדל, אז כופלים','יקטן, אז מחלקים'],up?0:1,'dot',`${fmt(v)} ${f} ל${t}: יגדל או יקטן`,`${t} ${up?'קטנה':'גדולה'} יותר מ${f}. צריך ${up?'יותר':'פחות'} ממנה.`);
+    if(two){await cvRow($('#b'),v,'טונה','ק״ג','dot',{focus:1});await cvRow($('#b'),conv(v,'טונה','ק״ג'),'ק״ג','גר׳','dot',{focus:1})}else{const g=await cvRow($('#b'),v,f,t,'dot',{focus:1});if(!g)hopper($('#hop'),v,f,t)}
+    await next()}},
+
+async cmp(){const N=4;dots(0,N);stage(`<h3>מה יותר כבד?</h3><div id="a"></div><div id="b"></div>`);
+  await choose($('#a'),['900,000 מ״ג','1.6 ק״ג'],1,'cmp','900,000 מ״ג או 1.6 ק״ג','900,000 נשמע ענק, אבל אלה מיליגרמים, חתיכות זעירות. בואו נבדוק בגרמים.');
+  $('#b').innerHTML=`<p>בגרמים רואים את זה מיד:</p>${bars([[900000,'מ״ג'],[1.6,'ק״ג']],[1,1])}<p>המספר הגדול הוא הקל. אי אפשר להשוות מספרים כשהיחידות שונות. לכן תמיד:</p>${RECIPE}`;await next();
+  const G=[()=>[[R(61,89)*10000,'מ״ג'],[R(105,140)*10,'גר׳'],[R(15,19)/10,'ק״ג'],[R(21,39)/10000,'טונה']],()=>{const a=shuffle([R(3,6)*100,R(7,9)*100+50,R(11,14)*100,R(16,19)*100+50]);return[[a[0],'מ״ל'],[a[1]/1000,'ליטר'],[a[2],'סמ״ק'],[a[3]/1000,'ליטר']]},()=>{const a=shuffle([R(20,45)*10,R(50,75)*10,R(80,110)*10,R(120,180)*10]);return[[a[0]*1000,'מ״ג'],[a[1],'גר׳'],[a[2]/1000,'ק״ג'],[a[3]/1e6,'טונה']]}];
+  for(let g=0;g<3;g++){dots(g+1,N);const it=shuffle(G[g]()),b=isM(it[0][1])?'גר׳':'מ״ל';stage(`<h3>${['ביחד: ממירים ואז מסדרים','עכשיו נפח','הפעם בלי עזרה בהמרות'][g]}</h3><p>${['שתי המרות כבר עשויות. השלימו את השאר, הכול ל'+b+'.','מעבירים את כולם ל'+b+'.','ממירים הכול ל'+b+', ואז מסדרים.'][g]}</p><div id="a"></div><div id="b"></div>`);
+    const gv=[];if(!g)it.forEach((x,i)=>{if(x[1]==='גר׳'||x[1]==='ק״ג')gv.push(i)});await Promise.all(it.map((x,i)=>x[1]===b?null:cvRow($('#a'),x[0],x[1],b,'cmp',{given:gv.includes(i)})));
+    $('#b').innerHTML=bars(it,it.map(()=>1))+`<p><b>לחצו מהקטן לגדול:</b></p>`;await tapOrder($('#b'),it,'cmp');await next()}},
+
+async add(){const N=5;dots(0,N);stage(`<h3>כמה זה ביחד?</h3><p class="big2">${V(.5,'ק״ג')} + ${V(250,'גר׳')}</p><div id="a"></div><div id="b"></div>`);
+  await choose($('#a'),['250.5','750 גר׳','300 גר׳'],1,'add','0.5 ק״ג + 250 גר׳',i=>i===0?'250.5 של מה? חיברנו ק״ג עם גרמים, וזה כמו לחבר 2 שקלים ועוד 50 אגורות ולהגיד 52.':'0.5 ק״ג הם לא 50 גר׳. חצי מ־1,000 זה 500.');
+  $('#b').innerHTML=`<p>${V(.5,'ק״ג')} הם ${V(500,'גר׳')}. עכשיו שניהם בגרמים, ואפשר לחבר: ${ml('500 + 250 = 750')}</p>${RECIPE}`;await next();
+  const X=[()=>[[pick([.4,.65,.85]),'ק״ג'],[R(12,34)*10,'גר׳'],[R(2,6)*100000,'מ״ג']],()=>[[pick([.3,.45,.7]),'ליטר'],[R(2,6)*50,'סמ״ק'],[R(3,9)*50,'מ״ל']]];
+  for(let g=0;g<2;g++){dots(g+1,N);const it=X[g](),b=g?'מ״ל':'גר׳',sum=it.reduce((s,x)=>s+val(...x),0);stage(`<h3>${g?'ועכשיו נפח':'ממירים, ואז מחברים'}</h3><p class="big2">${it.map(x=>V(...x)).join(' + ')}</p><p>קודם הכול ל${b}:</p><div id="a"></div><div id="b"></div>`);
+    await Promise.all(it.map(x=>x[1]===b?null:cvRow($('#a'),x[0],x[1],b,'add')));await numAsk($('#b'),'ביחד:',+sum.toPrecision(12),b,'add',it.map(x=>fmt(x[0])+' '+x[1]).join(' + '),(x,n)=>`מחברים רק את המספרים שב${b}: ${ml(it.map(y=>fmt(val(...y))).join(' + ')+(n?' = '+fmt(+sum.toPrecision(12)):''))}`);await next()}
+  const TG=[[3000,'ק״ג',[[1.2,'ק״ג'],[800,'גר׳'],[1000000,'מ״ג'],[.0018,'טונה'],[650,'גר׳'],[.35,'ק״ג']],'על המשטח: '],[2000,'ליטר',[[.75,'ליטר'],[500,'סמ״ק'],[1250,'מ״ל'],[.3,'ליטר'],[450,'מ״ל'],[.25,'ליטר']],'במכל: ']];
+  for(let g=0;g<2;g++){dots(g+3,N);const[goal,bu,B,lb]=TG[g],b=g?'מ״ל':'גר׳';stage(`<h3>להגיע בדיוק ל${V(goal/1000,bu)}</h3><p>קודם מגלים כמה זה כל דבר ב${b}. אחר כך בוחרים.</p><div id="a"></div><div id="b"></div>`);
+    await cvRow($('#a'),goal/1000,bu,b,'add',{focus:1});await Promise.all(B.map(x=>x[1]===b||x[1]==='סמ״ק'?null:cvRow($('#a'),x[0],x[1],b,'add')));await target($('#b'),B,goal,b,lb,'add',true);await next()}},
+
+async solo(){const Q=[qSum('m'),qOrder('m'),qConv(),qTarget('v'),qMiss('m'),qSum('v'),qOrder('v'),qTarget('m')];const N=Q.length;let i=0,extra=0;while(Q.length){const q=Q.shift();dots(Math.min(i,N-1),N);const g=await q.run();i++;if(!g&&extra<3){extra++;Q.push(q.again())}await next()}}
+};
+/* ---------- רכיבים ---------- */
+function bars(it,show){const m=Math.max(...it.map(x=>val(...x)));return`<div class="brs">${it.map((x,i)=>`<div><span>${V(...x)}</span><div><i style="width:${val(...x)/m*100}%;background:${UC[x[1]]}"></i></div><em>${show[i]?V(+val(...x).toPrecision(12),isM(x[1])?'גר׳':'מ״ל'):''}</em></div>`).join('')}</div>`}
+function tapOrder(host,it,k){return new Promise(res=>{const good=it.map((_,i)=>i).sort((a,b)=>val(...it[a])-val(...it[b])),el=document.createElement('div');let a=[],n=0;host.append(el);const nm=i=>fmt(it[i][0])+' '+it[i][1];
+  const draw=m=>{el.innerHTML=`<div class="chs">${it.map((x,i)=>`<button data-i="${i}" class="${a.includes(i)?'on':''}" ${a.includes(i)?'disabled':''}>${a.includes(i)?`<small>${a.indexOf(i)+1}</small> `:''}${nm(i)}</button>`).join('')}</div><div class="cvh ${m?'no':''}" aria-live="polite">${m||''}</div>`;el.querySelectorAll('button').forEach(b=>b.onclick=()=>{a.push(+b.dataset.i);SFX.click();if(a.length<it.length)return draw();const ok=a.every((x,j)=>x===good[j]);rec(k,'סידור מהקטן לגדול: '+it.map((_,i)=>nm(i)).join(' , '),a.map(nm).join(' , '),good.map(nm).join(' , '),ok);if(!n)tick(ok);n++;if(ok){SFX.ok();draw();el.querySelectorAll('button').forEach(b=>{b.disabled=true;b.classList.add('good')});res(n===1)}else{const u=isM(it[0][1])?'גר׳':'מ״ל';a=[];draw(`עוד לא. לא מסתכלים על המספר המקורי אלא על הערך ב${u}${n>1?': '+good.map(i=>V(+val(...it[i]).toPrecision(12),u)).join(' , '):''}.`)}})};draw()})}
+function target(host,B,goal,b,lb,k,help){return new Promise(res=>{let on=[],n=0;const el=document.createElement('div');host.append(el);const sum=()=>on.reduce((s,i)=>s+val(...B[i]),0);
+  el.innerHTML=`<p><b>בחרו מה להוסיף:</b></p>${help?'<div class="tk"><i></i><u></u></div><p class="c" id="tl"></p>':''}<div class="chs" id="tb"></div><div class="row c"><button class="btn sm" id="tg">זה בדיוק!</button></div><div class="cvh" id="th" aria-live="polite"></div>`;
+  const draw=()=>{const s=+sum().toPrecision(12);if(help){const p=s/goal;el.querySelector('.tk i').style.cssText=`width:${Math.min(100,p*80)}%;background:${p>1?'#e0203c':UC[b]}`;$('#tl').innerHTML=`${lb}${V(s,b)} מתוך ${V(goal,b)}`}
+    $('#tb').innerHTML=B.map((x,i)=>`<button data-i="${i}" class="${on.includes(i)?'on':''}" aria-pressed="${on.includes(i)}">${fmt(x[0])} ${x[1]}${help?`<small class="un">${fmt(+val(...x).toPrecision(12))} ${b}</small>`:''}</button>`).join('');$$('#tb button').forEach(q=>q.onclick=()=>{const i=+q.dataset.i;on=on.includes(i)?on.filter(x=>x!==i):[...on,i];SFX.click();draw()})};draw();
+  $('#tg').onclick=()=>{if(!on.length){toast('בוחרים לפחות אחד');return}const s=+sum().toPrecision(12),ok=same(s,goal),nm=on.map(i=>fmt(B[i][0])+' '+B[i][1]).join(' + ');rec(k,`להגיע ל־${fmt(goal/1000)} ${b==='גר׳'?'ק״ג':'ליטר'}`,nm,`${fmt(goal)} ${b}`,ok);if(!n)tick(ok);n++;const h=$('#th'),l=on.map(i=>fmt(+val(...B[i]).toPrecision(12))).join(' + ');
+    if(ok){SFX.ok();$('#tg').remove();$$('#tb button').forEach(x=>x.disabled=true);h.className='cvh';h.innerHTML=`${ml(l+' = '+fmt(goal))} ${b}. בדיוק!`;res(n===1);return}SFX.click();h.className='cvh no';h.innerHTML=`${s>goal?'יותר מדי':'עוד חסר'}. ${help||n>1?`ב${b}: ${ml(l+(on.length>1?' = '+fmt(s):''))}. ${s>goal?'עודף של':'חסרים'} ${V(+Math.abs(goal-s).toPrecision(12),b)}.`:`כתבו לעצמכם כמה כל אחד ב${b}, ואז חברו.`}`}})}
+/* ---------- שאלות לבד ---------- */
+const mk=(f,...a)=>({run:()=>f(...a),again:()=>mk(f,...a)});
+const lines=it=>it.map(x=>steps(x[0],x[1],isM(x[1])?'גר׳':'מ״ל').join('<br>')).join('<br>');
+const qSum=t=>mk(async t=>{const it=t==='m'?shuffle([[pick([1.3,.8,1.45,.55]),'ק״ג'],[R(11,69)*10,'גר׳'],[R(2,7)/10000,'טונה']]):shuffle([[pick([1.1,.65,.9,.35]),'ליטר'],[R(3,14)*50,'סמ״ק'],[R(2,9)*50,'מ״ל']]),b=t==='m'?'גר׳':'מ״ל',s=+it.reduce((q,x)=>q+val(...x),0).toPrecision(12);stage(`<h3>כמה זה ביחד, ב${b}?</h3><p class="big2">${it.map(x=>V(...x)).join(' + ')}</p><div id="a"></div>`);
+  return numAsk($('#a'),'ביחד:',s,b,'solo',it.map(x=>fmt(x[0])+' '+x[1]).join(' + '),(x,n)=>{const raw=it.reduce((q,y)=>q+y[0],0);return(same(x,raw)?'חיברת את המספרים בלי להמיר. ':'')+(n?`ככה עושים את זה:<br>${lines(it.filter(y=>y[1]!==b))}<br>${ml(it.map(y=>fmt(+val(...y).toPrecision(12))).join(' + ')+' = '+fmt(s))}`:`ממירים כל אחד ל${b}, רושמים בצד, ורק אז מחברים.`)})},t);
+const qOrder=t=>mk(async t=>{const a=shuffle([R(25,48)*10,R(52,78)*10,R(82,110)*10,R(125,190)*10]),it=shuffle(t==='m'?[[a[0]*1000,'מ״ג'],[a[1],'גר׳'],[a[2]/1000,'ק״ג'],[a[3]/1e6,'טונה']]:[[a[0],'מ״ל'],[a[1]/1000,'ליטר'],[a[2],'סמ״ק'],[a[3]/1000,'ליטר']]);stage(`<h3>סדרו מהקטן לגדול</h3><p>מומלץ לרשום בצד כמה כל אחד ב${t==='m'?'גרמים':'מ״ל'}.</p><div id="a"></div>`);const g=await tapOrder($('#a'),it,'solo');$('#a').insertAdjacentHTML('beforeend',bars(it,[1,1,1,1]));return g},t);
+const qConv=()=>mk(async()=>{const v=R(12,48)/10000;stage(`<h3>המירו לגרמים</h3><p>רמז: מטונה לגרם יש שני צעדים.</p><div id="a"></div>`);return cvRow($('#a'),v,'טונה','גר׳','solo',{focus:1,show:1})});
+const qMiss=()=>mk(async()=>{const h=R(12,68)*10,x=pick([1.5,2,1.2]);stage(`<h3>כמה חסר?</h3><p class="big1">במתכון צריך ${V(x,'ק״ג')} קמח. יש בשקית ${V(h,'גר׳')}. כמה גרם חסרים?</p><div id="a"></div>`);const a=x*1000-h;return numAsk($('#a'),'חסרים:',a,'גר׳','solo',`צריך ${x} ק״ג, יש ${h} גר׳, כמה חסר`,(y,n)=>n?`${steps(x,'ק״ג','גר׳')[0]}<br>${ml(`${fmt(x*1000)} − ${h} = ${fmt(a)}`)}`:'קודם מעבירים את הק״ג לגרמים, ואז מחסירים.')});
+const qTarget=t=>mk(async t=>{const m=t==='m',goal=m?2500:1500,A=pick([[.7,.8],[.9,.6],[.65,.85]]),x=A[0]*1000,y=goal-x,z=R(3,6)*50;const B=shuffle(m?[[A[0],'ק״ג'],[y/1e6,'טונה'],[z*1000,'מ״ג'],[y-z,'גר׳'],[1.05,'ק״ג']]:[[A[0],'ליטר'],[y,'סמ״ק'],[z,'מ״ל'],[(y-z)/1000,'ליטר'],[1.05,'ליטר']]);stage(`<h3>להגיע בדיוק ל${V(goal/1000,m?'ק״ג':'ליטר')}</h3><p>יש יותר מפתרון אחד.</p><div id="a"></div>`);return target($('#a'),B,goal,m?'גר׳':'מ״ל','','solo',false)},t);
+/* הנקודה הקופצת */
+function hopper(host,v,f,t,done){const up=bigger(f,t),total=Math.round(Math.abs(Math.log10(UN[f][1]/UN[t][1])));let s=v<1e-3?v.toFixed(7).replace(/0+$/,''):String(v),[i,d='']=s.split('.'),n=0;
+  const clean=()=>+(i+'.'+(d||'0')),draw=()=>{const I=i.replace(/^0+(?=\d)/,z=>''),ds=[...(i+d)],lead=i.length-I.length;const last=(i+d).replace(/0+$/,'').length;
+    host.innerHTML=`<div class="hop"><div class="hc" dir="ltr">${ds.map((c,j)=>`<span class="${j<lead||(j>=i.length&&j>=last)?'dim':''}">${c}</span>`).join('')}<u style="left:${i.length*46}px"></u></div><p class="c">${n===0?V(v,f):n<total?`${n} ${n===1?'קפיצה':'קפיצות'} מתוך ${total}. כל קפיצה היא ${up?'× 10':'÷ 10'}`:`${V(v,f)} = ${V(clean(),t)}`}</p><div class="row c">${n<total?`<button class="btn sm" id="hb">קפיצה ${up?'ימינה':'שמאלה'}</button>`:`<button class="btn line sm" id="hb">מהתחלה</button>`}</div></div>`;
+    $('#hb').onclick=()=>{if(n>=total){[i,d='']=s.split('.');n=0;draw();return}SFX.click();if(up){if(!d)d='0';i+=d[0];d=d.slice(1)}else{if(i.length<2)i='0'+i;d=i.slice(-1)+d;i=i.slice(0,-1)}const from=(i.length+(up?-1:1))*46;n++;draw();const u=host.querySelector('u'),c=host.querySelector('.hc');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)u.animate([{left:from+'px',top:'36px'},{top:'-6px',offset:.5},{left:i.length*46+'px',top:'36px'}],{duration:380,easing:'ease-in-out'});if(n===total&&done)done()}};draw()}
+
+let pAll={sessions:[],src:'local'},pPlayer='';
+const pname=s=>(String(s.player||'').trim()||'ללא שם');
+const tname=k=>(CK[k]||{}).name?(CK[k].name+' – '+CK[k].sub):k;
+const fmtD=t=>new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'});
+const fmtDT=t=>new Date(t).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+const pctCol=p=>p>=80?'#36c36b':p>=60?'#e0b030':'#e05050';
+async function openParent(){$('#parent').classList.add('on');renderParent(Object.values(log.sessions),'local');
+  if(backend==='firebase'){const u=fbAuth.currentUser;if(!u||u.isAnonymous){renderParent(Object.values(log.sessions),'login');return}}
+  if(db){renderParent(Object.values(log.sessions),'loading');try{const snap=await db.collection('sessions').orderBy('last','desc').limit(600).get();const m={};Object.values(log.sessions).forEach(s=>m[s.id]=s);
+    snap.docs.forEach(d=>{const v=d.data();if(v&&v.id&&v.game==='science'){if(!m[v.id]||(v.answers||[]).length>(m[v.id].answers||[]).length)m[v.id]=v}});renderParent(Object.values(m),'cloud')}
+    catch(e){renderParent(Object.values(log.sessions),e&&e.code==='permission-denied'?'denied':'error')}}}
+function closeParent(){$('#parent').classList.remove('on');if(location.hash==='#parents'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}}
+addEventListener('hashchange',()=>{if(location.hash==='#parents')openParent()});
+function renderParent(sessions,src){pAll={sessions,src};
+  const allS=sessions.filter(s=>s&&Array.isArray(s.answers)&&s.game==='science').map(s=>({...s,answers:s.answers.filter(a=>/^המרות, /.test(a.q)).map(a=>({...a,q:a.q.replace(/^המרות, [^:]*: /,'')}))})).filter(s=>s.answers.length).sort((a,b)=>b.start-a.start);
+  const PL={};allS.forEach(s=>{const n=pname(s);const p=PL[n]||(PL[n]={name:n,n:0,c:0,last:0,ms:0,wins:new Set(),per:{}});s.answers.forEach(a=>{p.n++;if(a.ok)p.c++;const t=p.per[a.k]||(p.per[a.k]={n:0,c:0});t.n++;if(a.ok)t.c++});p.last=Math.max(p.last,s.last||s.start);p.ms+=Math.min(3*3600e3,Math.max(0,(s.last||s.start)-s.start));(s.battles||[]).forEach(b=>{if(b.res==='win'&&/^h_/.test(b.k))p.wins.add(b.k)})});
+  const players=Object.values(PL).sort((a,b)=>b.last-a.last);if(pPlayer&&!PL[pPlayer])pPlayer='';
+  const ss=pPlayer?allS.filter(s=>pname(s)===pPlayer):allS;const ans=[];ss.forEach(s=>s.answers.forEach(a=>ans.push({...a,player:pname(s)})));ans.sort((a,b)=>a.t-b.t);
+  const total=ans.length,corr=ans.filter(a=>a.ok).length,pc=total?Math.round(corr/total*100):0;const mins=Math.round(ss.reduce((m,s)=>m+Math.min(3*3600e3,Math.max(0,(s.last||s.start)-s.start)),0)/60000);
+  const per={};MAIN.forEach(c=>per[c.k]={n:0,c:0,last:0});ans.forEach(a=>{const p=per[a.k];if(!p)return;p.n++;if(a.ok)p.c++;p.last=Math.max(p.last,a.t)});
+  const weak=MAIN.filter(c=>per[c.k].n>=4&&per[c.k].c/per[c.k].n<0.7).map(c=>c.name);const none=MAIN.filter(c=>!per[c.k].n).map(c=>c.name);
+  const mistakes=ans.filter(a=>!a.ok).slice(-30).reverse();
+  const who=backend==='firebase'&&fbAuth&&fbAuth.currentUser&&!fbAuth.currentUser.isAnonymous?esc(fbAuth.currentUser.email):'';
+  const chip={login:'<span class="chip">💾 מוצגים רק נתוני המכשיר הזה</span> <button class="pbtn" id="pLogin">🔐 התחברות עם Google כדי לראות את כל התלמידים</button>',denied:`<span class="chip">⛔ החשבון ${who} לא מורשה</span> <button class="pbtn" id="pLogout">התנתקות</button>`,cloud:`<span class="chip ok">☁️ מסונכרן – נתונים מכל המכשירים</span>${who?` <span class="chip">מחובר: ${who}</span> <button class="pbtn" id="pLogout">התנתקות</button>`:''}`,loading:'<span class="chip">טוען…</span>',local:'<span class="chip">💾 נתונים מהמכשיר הזה</span>',error:'<span class="chip">לא הצלחתי לקרוא מהענן</span>'}[src]||'';
+  $('#pw').innerHTML=`<div class="ptop"><h1>👪 לוח מעקב: המרות</h1><span class="sp"></span><button class="pbtn" id="pRefresh">רענן</button><button class="pbtn" id="pClose">חזרה לתרגול ✕</button></div><div>${chip}</div>
+  <h2>תלמידים (${players.length})</h2>${players.length?`<table class="pt"><tr><th>שם</th><th>שאלות</th><th>הצלחה</th><th>דקות</th><th>שלבים שהושלמו</th><th>תרגול אחרון</th><th></th></tr>${players.map(p=>{const q=p.n?Math.round(p.c/p.n*100):0;return `<tr><td><b>${esc(p.name)}</b></td><td>${p.n}</td><td>${p.n?`<b style="color:${pctCol(q)}">${q}%</b>`:'—'}</td><td>${Math.round(p.ms/60000)}</td><td>${p.wins.size} / ${CASES.length}</td><td class="muted">${fmtD(p.last)}</td><td><button class="pbtn pick" data-p="${esc(p.name)}">${p.name===pPlayer?'מוצג ✓':'הצג'}</button></td></tr>`}).join('')}</table>`:'<div class="muted">עוד אף אחד לא תרגל.</div>'}
+  <div class="pview"><span>מציג נתונים של:</span><select id="pSel"><option value="">כל התלמידים</option>${players.map(p=>`<option value="${esc(p.name)}" ${p.name===pPlayer?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+  <div class="cards"><div class="card"><b>${total}</b><span>שאלות שנענו</span></div><div class="card"><b style="color:${total?pctCol(pc):'#fff'}">${total?pc+'%':'—'}</b><span>תשובות נכונות</span></div><div class="card"><b>${mins}</b><span>דקות תרגול</span></div></div>
+  <div class="rec">${total?`${weak.length?`<div>🔴 <b>כדאי לחזק:</b> ${weak.join(', ')}</div>`:''}${none.length?`<div>⚪ <b>עוד לא תורגל:</b> ${none.join(', ')}</div>`:''}${!weak.length&&!none.length?'<div>👏 כל השלבים תורגלו ואין שלב שדורש חיזוק מיוחד.</div>':''}`:'<div>עוד אין נתונים.</div>'}</div>
+  <h2>לפי שלב</h2><table class="pt"><tr><th>שלב</th><th>שאלות</th><th>נכונות</th><th style="width:34%">הצלחה</th><th>אחרון</th></tr>${MAIN.map(c=>{const p=per[c.k];const q=p.n?Math.round(p.c/p.n*100):0;return `<tr><td><b>${esc(c.name)}</b></td><td>${p.n}</td><td>${p.c}</td><td>${p.n?`<div style="display:flex;align-items:center;gap:8px"><div class="pbar" style="flex:1"><i style="width:${q}%;background:${pctCol(q)}"></i></div><b style="color:${pctCol(q)}">${q}%</b></div>`:'<span class="muted">—</span>'}</td><td class="muted">${p.last?fmtD(p.last):'—'}</td></tr>`}).join('')}</table>
+  <h2>טעויות אחרונות</h2>${mistakes.length?`<table class="pt mist"><tr><th>מתי</th><th>שם</th><th>שלב</th><th>ענה</th><th>נכון</th></tr>${mistakes.map(a=>`<tr><td class="muted">${fmtDT(a.t)}</td><td><b>${esc(a.player)}</b></td><td>${esc((CK[a.k]||{}).name||a.k)}<br><span class="muted">${fx(a.q)}</span></td><td>${fx(a.a)}</td><td>${fx(a.c)}</td></tr>`).join('')}</table>`:'<div class="muted">אין טעויות להצגה.</div>'}`;
+  $('#pClose').onclick=closeParent;$('#pRefresh').onclick=openParent;$('#pSel').onchange=e=>{pPlayer=e.target.value;renderParent(pAll.sessions,pAll.src)};
+  $$('.pick').forEach(b=>b.onclick=()=>{pPlayer=b.dataset.p===pPlayer?'':b.dataset.p;renderParent(pAll.sessions,pAll.src)});
+  if($('#pLogin'))$('#pLogin').onclick=async()=>{try{await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());openParent()}catch(e){alert0('ההתחברות לא הצליחה')}};
+  if($('#pLogout'))$('#pLogout').onclick=async()=>{try{await fbAuth.signOut();await fbAuth.signInAnonymously()}catch(e){}openParent()};
+}
+function alert0(m){toast(m)}
+
+
+
+/* boot */
+save.name=S.name;save.sound=S.sound;home();if(location.hash==='#parents')openParent();
+</script>
+</body>
+</html>
